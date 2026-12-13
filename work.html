@@ -43,11 +43,13 @@ html, body {
 }
 
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; border: 0; background: transparent; }
+button { touch-action: manipulation; cursor: pointer; border: 0; background: transparent; }
 
 .app-shell {
   max-width: 440px;
+  min-height: 100vh;
   min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   margin: 0 auto;
   background: var(--bg);
   box-shadow: 0 0 44px rgba(18, 22, 30, 0.08);
@@ -432,8 +434,9 @@ button { cursor: pointer; border: 0; background: transparent; }
 .progress-sticky {
   position: sticky;
   top: 0;
+  top: env(safe-area-inset-top);
   z-index: 25;
-  background: rgba(250, 250, 248, 0.96);
+  background: var(--bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   padding: 12px 18px 13px;
@@ -577,6 +580,13 @@ button { cursor: pointer; border: 0; background: transparent; }
   background: transparent;
   padding: 0;
   flex-shrink: 0;
+}
+/* Keep the graduated circles but enlarge smaller touch targets. */
+.dot-btn::before {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 44px;
 }
 .dot-btn:active {
   transform: scale(0.92);
@@ -874,7 +884,9 @@ button { cursor: pointer; border: 0; background: transparent; }
 .modal-box {
   width: 100%;
   max-width: 374px;
+  max-height: 90vh;
   max-height: 90dvh;
+  overscroll-behavior: contain;
   background: var(--surface);
   border-radius: 18px;
   padding: 14px;
@@ -905,6 +917,8 @@ button { cursor: pointer; border: 0; background: transparent; }
   background: var(--surface-subtle);
 }
 .modal-box img {
+  flex: none;
+  -webkit-touch-callout: default;
   width: 100%;
   height: auto;
   display: block;
@@ -916,6 +930,24 @@ button { cursor: pointer; border: 0; background: transparent; }
   color: var(--mute);
   text-align: center;
   margin: 0;
+}
+
+.manual-copy {
+  display: block;
+  width: 100%;
+  resize: none;
+  min-height: 180px;
+  padding: 12px;
+  font: 16px/1.5 var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
 
 /* Toast */
@@ -967,8 +999,10 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
           <span style="width:15px;height:15px;border:2px solid var(--accent);"></span>
           <span style="width:20px;height:20px;background:var(--accent);"></span>
         </div>
-        <input id="gate-input" class="gate-input" type="text" maxlength="12" placeholder="输入 6 位口令" autocomplete="off" spellcheck="false">
-        <div id="gate-err" class="gate-err"></div>
+        <input id="gate-input" class="gate-input" type="text" placeholder="输入 6 位口令"
+          autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"
+          aria-label="6 位访问口令" aria-describedby="gate-hint gate-err">
+        <div id="gate-err" class="gate-err" role="status"></div>
         <button id="gate-submit" type="button" class="primary-btn accent-mode">解锁并开始测评 →</button>
         <div class="gate-subtip">如使用订单附带的直达链接，将自动跳过口令输入</div>
       </div>
@@ -1037,7 +1071,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
       <div class="progress-steps" id="q-step-labels">
         <span data-step="0">0%</span>
         <span data-step="1">33% · 第1组</span>
-        <span data-step="2">66% · 第2组</span>
+        <span data-step="2">67% · 第2组</span>
         <span data-step="3">100% · 出报告</span>
       </div>
     </div>
@@ -1087,6 +1121,10 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
       <button id="btn-copy-share" type="button" class="secondary-btn">
         复制小红书晒图文案
       </button>
+      <div id="manual-copy" class="hidden">
+        <label for="share-text">浏览器未能自动复制，请长按下方文案，选择「全选」再复制。</label>
+        <textarea id="share-text" class="manual-copy" readonly></textarea>
+      </div>
       <button id="btn-restart" type="button" class="ghost-btn">
         重新测一次
       </button>
@@ -1097,18 +1135,18 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
 </div>
 
 <!-- Export PNG Modal -->
-<div id="png-modal" class="modal-backdrop hidden">
+<div id="png-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="保存档案卡">
   <div class="modal-box">
     <div class="modal-head">
       <b>3:4 ARCHIVE CARD · 1080×1440</b>
       <button id="btn-close-modal" type="button" class="modal-close">关闭 ✕</button>
     </div>
     <img id="png-preview-img" alt="测评档案结果卡">
-    <p class="modal-tip">已自动触发下载；手机端亦可长按上方图片保存至相册</p>
+    <p class="modal-tip">长按图片即可保存到相册</p>
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 
 <script>
 (function () {
@@ -1133,7 +1171,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     ['gate', 'welcome', 'quiz', 'result'].forEach((v) => {
       $('view-' + v).classList.toggle('hidden', v !== name);
     });
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 
   function hexToRgba(hex, alpha) {
@@ -1178,14 +1216,20 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     $('top-lab').textContent = `${quiz.questions.length} 题 · 约 ${quiz.estimatedMinutes || 1} 分钟`;
   }
 
+  // Never rewrite the live field: replacing marked text can commit it twice.
+  function normalizeKey(raw) {
+    return String(raw).replace(/[０-９Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+  }
+
   function checkGate(quiz) {
     const params = new URLSearchParams(window.location.search);
     const gate = quiz.accessGate || { mode: 'open' };
     const forceGate = params.get('gate') === '1';
     if (gate.mode !== 'key' && !forceGate) return true;
 
-    const paramKey = (params.get(gate.paramName || 'k') || '').trim().toUpperCase();
-    const validSet = new Set((gate.validKeys || []).map((k) => String(k).toUpperCase()));
+    const paramKey = normalizeKey(params.get(gate.paramName || 'k') || '');
+    const validSet = new Set((gate.validKeys || []).map(normalizeKey));
     if (!forceGate && paramKey && validSet.has(paramKey)) return true;
 
     $('gate-en').textContent = `${quiz.seriesNo || 'NO.01'} · 6 位访问口令`;
@@ -1193,17 +1237,19 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     $('gate-hint').textContent = gate.hint || '请输入购买后获取的 6 位口令开始测评';
     $('gate-disclaimer').textContent = quiz.disclaimer || '';
     const input = $('gate-input');
-    input.value = '';
+    let composing = false;
     $('gate-err').textContent = '';
 
     const tryUnlock = () => {
-      const code = input.value.trim().toUpperCase();
+      if ($('view-gate').classList.contains('hidden')) return;
+      const code = normalizeKey(input.value);
       if (!code) {
         $('gate-err').textContent = '请先输入 6 位口令';
         input.focus();
         return;
       }
-      if (validSet.has(code)) {
+      if (code.length === 6 && validSet.has(code)) {
+        input.blur();
         $('gate-err').textContent = '';
         showToast('口令已验证，欢迎进入测评');
         showView('welcome');
@@ -1213,14 +1259,13 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
       }
     };
 
-    input.oninput = () => {
-      const pos = input.selectionStart;
-      input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      try { input.setSelectionRange(pos, pos); } catch {}
-      $('gate-err').textContent = '';
-    };
+    input.oncompositionstart = () => { composing = true; };
+    input.oncompositionend = input.onblur = () => { composing = false; };
+    input.oninput = () => { $('gate-err').textContent = ''; };
     input.onkeydown = (e) => {
-      if (e.key === 'Enter') tryUnlock();
+      if (e.key !== 'Enter' || composing || e.isComposing || e.keyCode === 229 || e.repeat) return;
+      e.preventDefault();
+      tryUnlock();
     };
     $('gate-submit').onclick = tryUnlock;
 
@@ -1283,7 +1328,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
 
     const steps = $('q-step-labels').querySelectorAll('span');
     steps.forEach((el, idx) => {
-      const threshold = idx === 0 ? 0 : idx === 1 ? 33 : idx === 2 ? 66 : 100;
+      const threshold = Math.round(idx * 100 / totalPages);
       el.classList.toggle('active', pct >= threshold && (idx > 0 || pct === 0));
     });
 
@@ -1302,7 +1347,24 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     $('btn-page-prev').classList.toggle('hidden', currentPage === 0);
   }
 
+  function reveal(target, block = 'center') {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    target.scrollIntoView({ behavior, block });
+  }
+
+  // Ignore a second tap at the same screen position while the content moves.
+  let lastTap = null;
+  function repeatedTap(e) {
+    const now = performance.now();
+    if (lastTap && now - lastTap.time < 280 &&
+        Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24 &&
+        (e.detail || e.target === lastTap.target)) return true;
+    lastTap = { time: now, x: e.clientX, y: e.clientY, target: e.target };
+    return false;
+  }
+
   function renderQuizPage(pageIdx, scrollTop = true) {
+    $('toast').classList.remove('show');
     currentPage = pageIdx;
     const pageSize = getPageSize();
     const total = QUIZ.questions.length;
@@ -1318,7 +1380,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
       const globalIdx = startIdx + localIdx;
       const val = answers[globalIdx];
       const isAnswered = val !== null && val !== undefined;
-      const isActive = localIdx === firstUnansweredInPage || (firstUnansweredInPage === -1 && localIdx === slice.length - 1);
+      const isActive = localIdx === firstUnansweredInPage;
       const pad = String(globalIdx + 1).padStart(2, '0');
 
       const dotsHtml = [1, 2, 3, 4, 5].map((v) => {
@@ -1344,54 +1406,59 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
       `;
     }).join('');
 
-    $('q-list').querySelectorAll('.dot-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.blur();
-        const gIdx = Number(btn.getAttribute('data-gidx'));
-        const v = Number(btn.getAttribute('data-val'));
-        answers[gIdx] = v;
+    updateProgressUI();
+    if (scrollTop) window.scrollTo(0, 0);
+  }
 
-        const row = $(`q-row-${gIdx}`);
-        row.classList.remove('is-missing');
-        row.classList.add('is-answered');
-        row.classList.remove('is-active');
-        row.querySelectorAll('.dot-btn').forEach((b) => {
-          const isSel = Number(b.getAttribute('data-val')) === v;
-          b.classList.toggle('selected', isSel);
-          b.setAttribute('aria-pressed', String(isSel));
-        });
+  function selectAnswer(event) {
+    const btn = event.target.closest('.dot-btn');
+    if (!btn || repeatedTap(event)) return;
+    const pageSize = getPageSize();
+    const startIdx = currentPage * pageSize;
+    const total = QUIZ.questions.length;
+    btn.blur();
+    const gIdx = Number(btn.getAttribute('data-gidx'));
+    const v = Number(btn.getAttribute('data-val'));
+    if (answers[gIdx] === v) return;
+    const editing = answers[gIdx] != null;
+    answers[gIdx] = v;
 
-        // Focus next unanswered item in this page & smoothly center it
-        const endIdx = Math.min(total, startIdx + pageSize);
-        let nextTarget = -1;
-        for (let k = gIdx + 1; k < endIdx; k++) {
-          if (answers[k] == null) { nextTarget = k; break; }
-        }
-        if (nextTarget === -1) {
-          for (let k = startIdx; k < endIdx; k++) {
-            if (answers[k] == null) { nextTarget = k; break; }
-          }
-        }
-
-        $('q-list').querySelectorAll('.q-row').forEach((r) => r.classList.remove('is-active'));
-        if (nextTarget !== -1) {
-          const nextRow = $(`q-row-${nextTarget}`);
-          if (nextRow) {
-            nextRow.classList.add('is-active');
-            nextRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        } else {
-          // All 5 questions on this page answered: gently bring the bottom CTA into view
-          $('btn-page-next').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        updateProgressUI();
-      });
+    const row = $(`q-row-${gIdx}`);
+    if (row.classList.contains('is-missing')) $('toast').classList.remove('show');
+    row.classList.remove('is-missing');
+    row.classList.add('is-answered');
+    row.classList.remove('is-active');
+    row.querySelectorAll('.dot-btn').forEach((b) => {
+      const isSel = Number(b.getAttribute('data-val')) === v;
+      b.classList.toggle('selected', isSel);
+      b.setAttribute('aria-pressed', String(isSel));
     });
 
     updateProgressUI();
-    if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (editing) return;
+
+    // Focus next unanswered item in this page & smoothly center it
+    const endIdx = Math.min(total, startIdx + pageSize);
+    let nextTarget = -1;
+    for (let k = gIdx + 1; k < endIdx; k++) {
+      if (answers[k] == null) { nextTarget = k; break; }
+    }
+    if (nextTarget === -1) {
+      for (let k = startIdx; k < endIdx; k++) {
+        if (answers[k] == null) { nextTarget = k; break; }
+      }
+    }
+
+    $('q-list').querySelectorAll('.q-row').forEach((r) => r.classList.remove('is-active'));
+    if (nextTarget !== -1) {
+      const nextRow = $(`q-row-${nextTarget}`);
+      if (nextRow) {
+        nextRow.classList.add('is-active');
+        reveal(nextRow);
+      }
+    } else {
+      // All 5 questions on this page answered: gently bring the bottom CTA into view
+      reveal($('btn-page-next'), 'nearest');
     }
   }
 
@@ -1460,7 +1527,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     QUIZ.dimensions.forEach((d) => {
       const denom = maxAbs[d.id] || 1;
       norm[d.id] = raw[d.id] / denom; // -1..+1
-      // Map [-1, +1] smoothly to [22%, 96%] with neutral=54%
+      // Map [-1, +1] smoothly to [22%, 96%] with neutral=56%
       const pct = Math.round(56 + norm[d.id] * 40);
       pcts[d.id] = Math.max(22, Math.min(96, pct));
     });
@@ -1852,44 +1919,60 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     $('png-preview-img').src = dataUrl;
     $('png-modal').classList.remove('hidden');
 
+    $('png-modal').querySelector('.modal-box').scrollTop = 0;
     const link = document.createElement('a');
+    if (!('download' in link)) return;
     link.download = `${QUIZ.shortTitle || QUIZ.id}-${archetype.name}.png`;
     link.href = dataUrl;
+    link.target = '_blank';
+    link.rel = 'noopener';
     document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    showToast('3:4 专属档案卡 PNG 已生成');
+    try { link.click(); } catch { /* Keep the long-press preview open. */ }
+    finally { link.remove(); }
   }
 
-  function copyShareCopy() {
+  async function copyShareCopy() {
     if (!lastReport) return;
     const { archetype, pcts, fitLabel } = lastReport;
     const dimsStr = QUIZ.dimensions.map((d) => `${d.name}${pcts[d.id]}%`).join(' · ');
     const text = `刚用 1 分钟测完《${QUIZ.title}》15 题量表！\n我的档案结果是【${archetype.name}】（${fitLabel}）\n四维分布：${dimsStr}\n“${archetype.shareQuote || archetype.verdict}”\n你们测出来是哪一份档案？来评论区对暗号👇\n${(QUIZ.xhs?.tags?.core || []).join(' ')}`;
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('已复制小红书晒图文案');
-      }).catch(() => fallbackCopy(text));
+    const report = lastReport;
+    $('manual-copy').classList.add('hidden');
+    $('toast').classList.remove('show');
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        if (report === lastReport) showToast('已复制小红书晒图文案');
+        return;
+      }
+    } catch { /* WebViews can throw synchronously or reject the promise. */ }
+    if (report !== lastReport) return;
+
+    const ta = $('share-text');
+    ta.value = text;
+    $('manual-copy').classList.remove('hidden');
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 4) + 'px';
+    let copied = false;
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      copied = document.execCommand('copy');
+    } catch { /* Leave the original text selectable. */ }
+    if (copied) {
+      ta.blur();
+      $('manual-copy').classList.add('hidden');
+      showToast('已复制小红书晒图文案');
     } else {
-      fallbackCopy(text);
+      reveal($('manual-copy'));
     }
   }
 
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      showToast('已复制小红书晒图文案');
-    } catch {
-      showToast('请手动长按复制结果文案');
-    }
-    document.body.removeChild(ta);
+  function closePreview() {
+    $('png-modal').classList.add('hidden');
+    $('png-preview-img').removeAttribute('src');
   }
 
   async function init() {
@@ -1914,20 +1997,24 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     applyTheme(QUIZ);
     renderWelcome(QUIZ);
 
-    $('btn-start').addEventListener('click', () => {
+    $('q-list').addEventListener('click', selectAnswer);
+    $('btn-start').addEventListener('click', (e) => {
+      if (repeatedTap(e)) return;
       answers = new Array(QUIZ.questions.length).fill(null);
       currentPage = 0;
       renderQuizPage(0, false);
       showView('quiz');
     });
 
-    $('btn-page-prev').addEventListener('click', () => {
+    $('btn-page-prev').addEventListener('click', (e) => {
+      if (repeatedTap(e)) return;
       if (currentPage > 0) {
         renderQuizPage(currentPage - 1, true);
       }
     });
 
-    $('btn-page-next').addEventListener('click', () => {
+    $('btn-page-next').addEventListener('click', (e) => {
+      if (repeatedTap(e)) return;
       const pageSize = getPageSize();
       const startIdx = currentPage * pageSize;
       const endIdx = Math.min(QUIZ.questions.length, startIdx + pageSize);
@@ -1938,7 +2025,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
         const row = $(`q-row-${gIdx}`);
         if (row) {
           row.classList.add('is-missing');
-          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          reveal(row);
         }
         showToast(`请先给第 ${gIdx + 1} 题点选一个圆点`);
         return;
@@ -1954,15 +2041,19 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     $('btn-save-png').addEventListener('click', generateResultCardPNG);
     $('btn-copy-share').addEventListener('click', copyShareCopy);
     $('btn-restart').addEventListener('click', () => {
+      lastReport = null;
+      lastTap = null;
+      closePreview();
+      $('manual-copy').classList.add('hidden');
+      $('share-text').value = '';
+      $('toast').classList.remove('show');
       answers = [];
       currentPage = 0;
       showView('welcome');
     });
-    $('btn-close-modal').addEventListener('click', () => {
-      $('png-modal').classList.add('hidden');
-    });
+    $('btn-close-modal').addEventListener('click', closePreview);
     $('png-modal').addEventListener('click', (e) => {
-      if (e.target === $('png-modal')) $('png-modal').classList.add('hidden');
+      if (e.target === $('png-modal')) closePreview();
     });
 
     const unlocked = checkGate(QUIZ);
