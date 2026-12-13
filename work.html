@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F2">
+<title>MOMO 行为档案测评</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F6F5F2;
+  --backdrop: #E7E5E0;
+  --surface: #FFFFFF;
+  --surface-subtle: #EFECE6;
+  --grid-line: #E5E3DD;
+  --border: #DDD9D0;
+  --border-strong: #C5C0B5;
+  --ink: #151619;
+  --ink-soft: #484B52;
+  --mute: #7A7D85;
+  --accent: #A8722E;
+  --accent-dark: #85571E;
+  --accent-soft: #F7F1E8;
+  --aux-line: #D4CFC4;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Consolas", "Menlo", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--backdrop);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: transparent; }
+
+.app-shell {
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  box-shadow: 0 0 40px rgba(18, 20, 26, 0.12);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Editorial Top Masthead */
+.masthead {
+  background: var(--surface);
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.masthead-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.masthead-swatch {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.masthead-right {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.view {
+  padding: 18px 18px 34px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.hidden { display: none !important; }
+
+/* Typography */
+.serif-title {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.22;
+}
+.mono-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Welcome Screen */
+.editorial-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px 18px 18px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.editorial-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.welcome-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.welcome-kicker-row .mono-kicker {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stamp-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.editorial-header h1 {
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+.editorial-rule {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+  position: relative;
+}
+.editorial-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 48px;
+  height: 3px;
+  background: var(--ink);
+}
+.welcome-sub {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.hero-plate {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px;
+  margin-bottom: 12px;
+}
+.hero-plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.spec-cell {
+  padding: 11px 8px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.spec-cell:last-child { border-right: 0; }
+.spec-cell b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.spec-cell span {
+  display: block;
+  font-size: 11px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+
+.dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.dim-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+}
+.dim-card .dim-idx {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+.dim-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dim-card small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.primary-btn {
+  width: 100%;
+  padding: 15px 18px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--ink);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.primary-btn:active { transform: scale(0.99); }
+.primary-btn .btn-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  display: inline-block;
+}
+.primary-btn.accent-mode {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.primary-btn.accent-mode .btn-dot { background: #FFFFFF; }
+
+.secondary-btn {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.secondary-btn:active { background: var(--surface-subtle); }
+
+.ghost-btn {
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--border-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.disclaimer-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Access Gate */
+.gate-card {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 24px 18px;
+  margin-top: 20px;
+}
+.gate-card h2 {
+  font-family: var(--font-serif);
+  margin: 8px 0 8px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.gate-card p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.gate-input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  outline: none;
+}
+.gate-input:focus { border-color: var(--accent); background: var(--surface); }
+.gate-err { color: var(--accent); font-size: 13px; font-weight: 600; margin: -4px 0 12px; min-height: 20px; }
+
+/* Question Screen */
+.progress-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+.stage-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  letter-spacing: 0.06em;
+}
+.progress-count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+.progress-track {
+  height: 4px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px 16px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.q-num-block .q-num {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.q-num-block .q-sub-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  margin-top: 5px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.q-mini-diagram {
+  width: 102px;
+  height: 62px;
+  flex-shrink: 0;
+}
+.q-mini-diagram svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.q-prompt {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.54;
+  margin: 0 0 18px;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 11px;
+  align-items: start;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+}
+.opt-btn:hover { border-color: var(--border-strong); background: var(--surface); }
+.opt-btn:active { transform: scale(0.992); }
+.opt-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.opt-key {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.opt-btn.selected .opt-key {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.opt-text {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.52;
+}
+
+.q-nav {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.q-back {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding: 6px 2px;
+}
+.q-back:disabled { opacity: 0.32; cursor: default; }
+.q-tip { font-size: 11.5px; color: var(--mute); }
+
+/* Result Report */
+.report-dossier {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.dossier-bar {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.dossier-bar .fit-badge {
+  color: #FFFFFF;
+  background: var(--accent);
+  padding: 2px 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.dossier-body {
+  padding: 20px 16px 18px;
+}
+.arch-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.arch-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  padding: 2px 9px;
+}
+.report-name {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 4px 0 6px;
+  color: var(--ink);
+}
+.report-direction {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.verdict-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 14px 15px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.summary-text {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.68;
+  margin: 0;
+}
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 16px;
+  margin-bottom: 12px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 9px;
+  margin-bottom: 14px;
+}
+.section-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.section-head span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.radar-wrap { margin: 4px -6px 10px; }
+.radar-wrap svg { display: block; width: 100%; height: auto; }
+
+.bar-list { display: flex; flex-direction: column; gap: 13px; }
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.bar-head strong { color: var(--ink); font-weight: 700; }
+.bar-head span { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+.bar-track {
+  height: 7px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.bar-val {
+  height: 100%;
+  background: var(--accent);
+}
+.bar-desc {
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+.bullet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bullet-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+.callout-note {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.62;
+}
+.callout-note.alert {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.plan-list { display: flex; flex-direction: column; gap: 10px; }
+.plan-item {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 12px 13px;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+}
+.plan-idx {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 1px;
+}
+.plan-item b { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+.plan-item p { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Modal for exported PNG share card */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 20, 26, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 60;
+}
+.modal-box {
+  width: 100%;
+  max-width: 374px;
+  max-height: 90dvh;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.modal-head b {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.modal-close {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+}
+.modal-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+}
+.modal-tip {
+  font-size: 12px;
+  color: var(--mute);
+  text-align: center;
+  margin: 0;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(14px);
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 90;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+<script>
+window.__QUIZ_DATA__ = {"id":"01-work-vs-solo","slug":"01-适合打工还是单干-完整30题测评","kind":"career","title":"你适合打工，还是单干？","shortTitle":"打工还是单干","subtitle":"30 道真实工作与变现情境 · 四维底盘测算","enTag":"WORK VS SOLO · 30 SCENARIOS","seriesNo":"NO.01","estimatedMinutes":3,"theme":{"scene":"work-vs-solo","styleId":"editorial-brass","bg":"#F6F5F2","surface":"#FFFFFF","surfaceSubtle":"#EFECE6","gridLine":"#E5E3DD","border":"#DDD9D0","borderStrong":"#C5C0B5","ink":"#151619","inkSoft":"#484B52","mute":"#7A7D85","accent":"#A8722E","accentDark":"#85571E","accentSoft":"#F7F1E8","auxLine":"#D4CFC4","dots":["#151619","#A8722E"]},"disclaimer":"本测试仅供职业路径与副业方向的自我探索参考，不构成投资、创业或就业决策承诺。","accessGate":{"mode":"open","paramName":"k","validKeys":["MOMO01","SOLO33"],"hint":"请输入购买后获取的 6 位口令开始测评"},"dimensions":[{"id":"maker","name":"造物力","en":"MAKER","short":"打磨交付与真手艺","desc":"把一个想法落成能用、好看、能解决真问题的成品或服务的硬功夫。"},{"id":"magnet","name":"获客力","en":"MAGNET","short":"表达破圈与聚人缘","desc":"靠内容、审美、人脉或网感把陌生人吸引过来，让人愿意停下来看你。"},{"id":"closer","name":"成交力","en":"CLOSER","short":"定价谈单与算明白账","desc":"直面需求、坦然报价、推进收款并算清投入产出比的商业敏锐度。"},{"id":"anchor","name":"稳盘力","en":"ANCHOR","short":"建秩序与抗波动耐力","desc":"在不确定里维持节奏、管理现金流、把偶然爆发做成长期复利的定力。"}],"questions":[{"id":1,"stage":"早间起手","sceneHint":"coffee","prompt":"周一早上 9 点，没有老板催也没有打卡机，你面前有一张空白日程表，你最舒服的状态是？","options":[{"key":"A","label":"先定好今天必须交付的一件硬作品，关掉通知沉浸做完","scores":{"maker":3,"anchor":1}},{"key":"B","label":"刷一圈最新热点和同行动态，顺手写两条能引发讨论的内容","scores":{"magnet":3,"closer":1}},{"key":"C","label":"先回完潜在客户和合作方消息，把能推进收款的事排在最前","scores":{"closer":3,"magnet":1}},{"key":"D","label":"按周计划表一项项勾掉待办，最好有清晰节点和明确反馈","scores":{"anchor":3,"maker":1}}]},{"id":2,"stage":"早间起手","sceneHint":"badge","prompt":"如果月底工资突然延迟 10 天发放，你的第一身体反应更接近哪一种？","options":[{"key":"A","label":"心里咯噔一下，立刻想找一份更稳、现金流更可预测的平台","scores":{"anchor":3,"maker":1}},{"key":"B","label":"开始琢磨自己手头哪项技能能周末接个小单，先补上一笔进账","scores":{"closer":3,"maker":1}},{"key":"C","label":"一边盘算备选出路，一边先把手头作品集整理好，随时能亮相","scores":{"maker":3,"magnet":1}},{"key":"D","label":"马上约几个圈内朋友聊近况，看看外面最近什么生意在起量","scores":{"magnet":3,"closer":1}}]},{"id":3,"stage":"早间起手","sceneHint":"notebook","prompt":"朋友夸你「你做这个真有一套，不如拿出去卖吧」，你心里第一句实话是？","options":[{"key":"A","label":"「还没打磨到我满意的版本，再改两版才好意思拿出手」","scores":{"maker":3,"anchor":1}},{"key":"B","label":"「先发一篇图文试水，看评论区到底有没有真实的人问价」","scores":{"magnet":3,"closer":1}},{"key":"C","label":"「行啊，如果现在定 99 块，你会不会当场付钱？」","scores":{"closer":3,"magnet":1}},{"key":"D","label":"「得先算清成本、售后和每天要花几小时，别把自己拖垮」","scores":{"anchor":3,"closer":1}}]},{"id":4,"stage":"职场体感","sceneHint":"clock","prompt":"在公司上班时，下面哪一件事最容易让你在工位上瞬间掉电？","options":[{"key":"A","label":"明明能一小时做完的好方案，非要走五轮无意义的汇报对齐","scores":{"maker":3,"closer":1}},{"key":"B","label":"辛辛苦苦做出的东西只能署公司名，外面根本没人知道是你干的","scores":{"magnet":3,"maker":1}},{"key":"C","label":"帮团队赚了大钱，年终奖却和摸鱼同事差不了几千块","scores":{"closer":3,"anchor":1}},{"key":"D","label":"朝令夕改没有章法，上午刚拍板的方向下午又推翻重来","scores":{"anchor":3,"maker":1}}]},{"id":5,"stage":"职场体感","sceneHint":"lamp","prompt":"拿到一个完全没人做过的新项目，只有一句模糊目标，你会怎么开局？","options":[{"key":"A","label":"先搓出一个最小可用小样，摆在桌面上再边改边聊","scores":{"maker":3,"closer":1}},{"key":"B","label":"先找 5 个目标用户深聊，摸清他们真正愿意掏钱的痛点","scores":{"closer":3,"magnet":1}},{"key":"C","label":"拆出时间线、预算表和风险清单，把边界划清再动工","scores":{"anchor":3,"maker":1}},{"key":"D","label":"先想清楚这个项目最抓人的故事线，怎么讲大家一听就懂","scores":{"magnet":3,"anchor":1}}]},{"id":6,"stage":"职场体感","sceneHint":"coffee","prompt":"如果给你一次重新挑工作方式的机会，下面四种回报结构你最心动哪一种？","options":[{"key":"A","label":"高底薪 + 大平台背书 + 清晰晋升阶梯，专注把专业做到顶尖","scores":{"anchor":3,"maker":1}},{"key":"B","label":"底薪不高但提成上不封顶，多谈成一单就立刻落袋一笔","scores":{"closer":3,"magnet":1}},{"key":"C","label":"时间归自己支配，靠个人品牌持续接精选项目或卖数字产品","scores":{"magnet":3,"maker":1}},{"key":"D","label":"做一个小而精的工作室，稳定服务十几位高复购老客户","scores":{"maker":2,"anchor":2}}]},{"id":7,"stage":"曝光与表达","sceneHint":"magnifier","prompt":"要你在小红书或朋友圈公开晒自己做的东西，并顺带挂个售卖链接，你的真实感受是？","options":[{"key":"A","label":"只要东西本身够扎实，展示作品过程还挺有成就感的","scores":{"maker":3,"magnet":1}},{"key":"B","label":"很自然，本来就爱分享观察和日常，有人喜欢顺便成交最好","scores":{"magnet":3,"closer":1}},{"key":"C","label":"我不在乎害不害羞，我在乎哪张封面点击率高、哪句钩子转化好","scores":{"closer":3,"magnet":1}},{"key":"D","label":"更习惯熟人转介绍或平台派单，在公域抛头露面会有点耗神","scores":{"anchor":3,"maker":1}}]},{"id":8,"stage":"曝光与表达","sceneHint":"door","prompt":"你辛苦写了三小时的一篇分享发出去，两小时只有 18 个浏览，你会？","options":[{"key":"A","label":"立刻换封面和前两行开头重新测试，流量本来就是跑出来的","scores":{"magnet":3,"closer":1}},{"key":"B","label":"回头检查内容干货够不够硬，是不是没解决具体问题","scores":{"maker":3,"anchor":1}},{"key":"C","label":"去同类爆款评论区看大家在问什么，直接用更精准的话术截需求","scores":{"closer":3,"magnet":1}},{"key":"D","label":"心里有点泄气，觉得靠算法吃饭太看运气，不如按表交付踏实","scores":{"anchor":3,"maker":1}}]},{"id":9,"stage":"曝光与表达","sceneHint":"notebook","prompt":"聚会里遇到一个刚认识的陌生人，对方随口提起一个正好你懂的难题，你会？","options":[{"key":"A","label":"帮对方一步步拆清底层原因，顺手画个草图讲明白","scores":{"maker":3,"anchor":1}},{"key":"B","label":"顺着聊成很投缘的话题，互加微信后还记得推一篇相关好内容给 TA","scores":{"magnet":3,"anchor":1}},{"key":"C","label":"当场判断对方预算和急迫度，大方说明自己能怎么付费解决","scores":{"closer":3,"magnet":1}},{"key":"D","label":"给两句稳妥建议，不强推自己，等对方真有需要再来问","scores":{"anchor":3,"maker":1}}]},{"id":10,"stage":"谈钱与定价","sceneHint":"coin","prompt":"陌生客户私信问价「这个多少钱」，你的第一直觉回复方式是？","options":[{"key":"A","label":"先问清楚对方的使用场景和要求，再给分档报价单，心里才踏实","scores":{"anchor":2,"closer":2}},{"key":"B","label":"先发两个最亮眼的案例对比图建立信任，再自然带出价格","scores":{"magnet":3,"closer":1}},{"key":"C","label":"明码标价直接报，顺手附上一句「今天拍下加送一个小福利」","scores":{"closer":3,"magnet":1}},{"key":"D","label":"认真列清每一步工序和交付标准，希望对方看懂背后的手艺成本","scores":{"maker":3,"anchor":1}}]},{"id":11,"stage":"谈钱与定价","sceneHint":"coin","prompt":"对方压价说「别人家才收你一半，能不能便宜点」，你通常会？","options":[{"key":"A","label":"冷静拆解自己和低价版的区别，如果不匹配就礼貌婉拒，不贱卖手艺","scores":{"maker":3,"anchor":1}},{"key":"B","label":"提供一个精简入门档，先用低门槛把首单成交下来再做复购","scores":{"closer":3,"anchor":1}},{"key":"C","label":"不太想纠缠砍价，宁愿把时间留给认可我风格的人","scores":{"magnet":3,"maker":1}},{"key":"D","label":"立刻对照成本底线，低于最低时薪绝不松口，规则写死最省心","scores":{"anchor":3,"closer":1}}]},{"id":12,"stage":"谈钱与定价","sceneHint":"notebook","prompt":"如果你副业第一个月赚了 3,000 块，但过程特别累，你会怎么复盘？","options":[{"key":"A","label":"把重复环节做成模板或标准件，让下个月同收入只花一半时间","scores":{"maker":2,"anchor":2}},{"key":"B","label":"检查是不是客单价太低，下个月直接提价或打包成高价值组合","scores":{"closer":3,"maker":1}},{"key":"C","label":"把这批真实案例整理成爆款素材，让自然流量代替自己私信捞人","scores":{"magnet":3,"closer":1}},{"key":"D","label":"认真算算时薪和精力消耗，如果不如主业涨薪划算，果断止损调整","scores":{"anchor":3,"closer":1}}]},{"id":13,"stage":"压力与不确定","sceneHint":"clock","prompt":"连续两周没有新单、也没有进账，别人看着都替你慌，这时你会？","options":[{"key":"A","label":"趁空档闷头升级拳头作品，把一直想做的重磅 demo 做出来","scores":{"maker":3,"anchor":1}},{"key":"B","label":"盘点现有客户和渠道，主动联系老客户或换个新平台推一轮","scores":{"closer":3,"magnet":1}},{"key":"C","label":"把焦虑感诚实写进内容里做复盘分享，反而容易吸引同频关注","scores":{"magnet":3,"closer":1}},{"key":"D","label":"查看备用金能撑几个月，如果低于安全线就先接稳定外包或回职场","scores":{"anchor":3,"closer":1}}]},{"id":14,"stage":"压力与不确定","sceneHint":"lamp","prompt":"一个很有潜力的机会需要你先贴 3 个月业余时间，且不保证一定成，你决定去不去主要看？","options":[{"key":"A","label":"就算没赚到钱，这 3 个月攒下的作品和硬本事能不能带走","scores":{"maker":3,"anchor":1}},{"key":"B","label":"前两周能不能先用最小成本验证出第一笔真实付款","scores":{"closer":3,"anchor":1}},{"key":"C","label":"这个赛道有没有天然话题度，我做起来会不会越表达越上头","scores":{"magnet":3,"maker":1}},{"key":"D","label":"会不会影响我眼下的主业绩效、睡眠和基本生活秩序","scores":{"anchor":3,"maker":1}}]},{"id":15,"stage":"压力与不确定","sceneHint":"coffee","prompt":"客户在交付前夜突然提出一个超出原约定的大改动，你更可能？","options":[{"key":"A","label":"先把边界说清：这是新增需求，可以加急做，但按项另算费用","scores":{"closer":3,"anchor":1}},{"key":"B","label":"如果是能让作品整体提升一大截的灵感，我会想办法把它做漂亮","scores":{"maker":3,"magnet":1}},{"key":"C","label":"先安抚对方情绪，问清背后真正担心什么，常常用更轻的改法就能过关","scores":{"magnet":2,"closer":2}},{"key":"D","label":"翻出前期确认记录，按合同范围先按时交付 V1，新需求排进下一轮","scores":{"anchor":3,"maker":1}}]},{"id":16,"stage":"协作与边界","sceneHint":"badge","prompt":"回顾你过去做得最爽的一次合作，你扮演的通常是哪种角色？","options":[{"key":"A","label":"核心交付担当：不管前面怎么聊，最后落地成惊艳成品靠我托底","scores":{"maker":3,"anchor":1}},{"key":"B","label":"门面与创意引擎：出点子、定审美、对外讲故事让大家都来围观","scores":{"magnet":3,"maker":1}},{"key":"C","label":"拍板与谈单手：定目标、拉资源、谈条件，带着大家把钱赚回来","scores":{"closer":3,"magnet":1}},{"key":"D","label":"大管家与定海针：盯进度、控预算、补漏洞，谁掉链子我都能接住","scores":{"anchor":3,"closer":1}}]},{"id":17,"stage":"协作与边界","sceneHint":"door","prompt":"如果要你找一个搭档一起做小项目，你最希望对方帮你补齐哪一块？","options":[{"key":"A","label":"他去抛头露面拉客户谈单，我安心把产品和交付打磨到 95 分","scores":{"maker":3,"anchor":1}},{"key":"B","label":"他负责后端流程和财务核算，我负责出创意、做内容、把人气做起来","scores":{"magnet":3,"closer":1}},{"key":"C","label":"他专注做出好产品，我来定卖点、铺渠道、把货卖出去","scores":{"closer":3,"magnet":1}},{"key":"D","label":"他负责冲锋试错和对外拓荒，我来搭制度、管复购、守住利润率","scores":{"anchor":3,"maker":1}}]},{"id":18,"stage":"协作与边界","sceneHint":"notebook","prompt":"面对老板或甲方给的一条你明显不认同的修改意见，你通常怎么处理？","options":[{"key":"A","label":"用专业依据和对比稿把对方说服，我很难交出一份自己都嫌丑的东西","scores":{"maker":3,"magnet":1}},{"key":"B","label":"先算改这一版能不能加快回款或促成下一单，商业结果优先于个人审美","scores":{"closer":3,"anchor":1}},{"key":"C","label":"换个对方听得进去的角度包装建议，尽量皆大欢喜不把气氛搞僵","scores":{"magnet":3,"closer":1}},{"key":"D","label":"提示风险并留好沟通记录，若对方坚持就按要求执行，把责任界限分明","scores":{"anchor":3,"maker":1}}]},{"id":19,"stage":"时间与自律","sceneHint":"clock","prompt":"周末整整两天没人找你，也没有硬截止日期，你过得最踏实的节奏是？","options":[{"key":"A","label":"一头扎进自己喜欢的小项目，不知不觉捣鼓出个新玩意儿","scores":{"maker":3,"magnet":1}},{"key":"B","label":"去逛展、探店、刷好内容，满脑子攒下一堆下周可以输出的选题","scores":{"magnet":3,"maker":1}},{"key":"C","label":"顺手复盘一下本月收支、看看哪条搞钱路子还能再放大一点","scores":{"closer":3,"anchor":1}},{"key":"D","label":"彻底休息、整理房间和下周清单，把生活恢复到井井有条","scores":{"anchor":3,"maker":1}}]},{"id":20,"stage":"时间与自律","sceneHint":"lamp","prompt":"你下决心每天下班花 1 小时做个人项目，两周后最可能发生什么？","options":[{"key":"A","label":"只要进入创作状态就会超时做到凌晨，但中间如果卡壳也容易停几天","scores":{"maker":3,"magnet":1}},{"key":"B","label":"只要发出去有点赞评论我就能连更一个月，没人看就很容易断更","scores":{"magnet":3,"closer":1}},{"key":"C","label":"只要跑通哪怕 1 块钱的正反馈，我的执行力就会瞬间拉满","scores":{"closer":3,"anchor":1}},{"key":"D","label":"只要写进固定日程并设好小里程碑，不靠激情也能稳稳推进","scores":{"anchor":3,"maker":1}}]},{"id":21,"stage":"时间与自律","sceneHint":"badge","prompt":"如果突然变成完全自由职业，你最担心自己会踩进哪个坑？","options":[{"key":"A","label":"一直埋头打磨产品，结果忘了推广和卖货，叫好不叫座","scores":{"maker":3,"anchor":1}},{"key":"B","label":"点子多、热度高，但交付跟不上或售后琐事把自己淹没","scores":{"magnet":3,"closer":1}},{"key":"C","label":"为了追求短期快钱接太多杂单，最后沦为没有积累的高价散工","scores":{"closer":3,"magnet":1}},{"key":"D","label":"每天对着空白时间反而焦虑，失去团队协作和固定发薪的安全感","scores":{"anchor":3,"maker":1}}]},{"id":22,"stage":"商业直觉","sceneHint":"magnifier","prompt":"刷到一家路边小店排长队，你脑子里第一个冒出的念头通常是？","options":[{"key":"A","label":"「它的味道、配方或包装细节肯定有一样做得特别到位」","scores":{"maker":3,"anchor":1}},{"key":"B","label":"「门头太出片了，难怪大家买了第一件事就是拍照发小红书」","scores":{"magnet":3,"closer":1}},{"key":"C","label":"「算算客单价和翻台率，这店一天毛利估计能到这个数」","scores":{"closer":3,"anchor":1}},{"key":"D","label":"「现在排队火，但房租人工这么高，三个月后复购撑不撑得住？」","scores":{"anchor":3,"closer":1}}]},{"id":23,"stage":"商业直觉","sceneHint":"coin","prompt":"让你挑一个副业切入点，且只能先试 1 个月，你会本能选哪一个？","options":[{"key":"A","label":"把自己的专业技能做成标准化小产品（模板、工具、定制服务）","scores":{"maker":3,"anchor":1}},{"key":"B","label":"起一个垂直内容账号，先攒精准粉丝再接商单或带货","scores":{"magnet":3,"closer":1}},{"key":"C","label":"找到有信息差和刚需的货源或服务，直接去闲鱼/社群测成交","scores":{"closer":3,"magnet":1}},{"key":"D","label":"先留在主业拿大平台资源和人脉，挑一个能复用的低风险细分点慢慢养","scores":{"anchor":3,"maker":1}}]},{"id":24,"stage":"商业直觉","sceneHint":"door","prompt":"看到一个同行做的东西其实不如你，但人家卖得比你好很多，你的真实反应是？","options":[{"key":"A","label":"有点不服气，决定把自己的专业度再拉高一截，靠口碑赢回来","scores":{"maker":3,"anchor":1}},{"key":"B","label":"马上拆解他的标题、封面和人设，学习他怎么把普通东西讲动人","scores":{"magnet":3,"closer":1}},{"key":"C","label":"佩服他的变现路径，立刻研究他的定价、引流钩子和私域转化","scores":{"closer":3,"magnet":1}},{"key":"D","label":"冷静看他是不是靠高投入投流撑起来的，没看清净利前不盲目跟风","scores":{"anchor":3,"closer":1}}]},{"id":25,"stage":"底盘与安全感","sceneHint":"coffee","prompt":"关于「安全感」，下面哪句话最能戳中你心底真实的想法？","options":[{"key":"A","label":"「我手里有一门到哪儿都能立刻交出好东西的硬手艺」","scores":{"maker":3,"anchor":1}},{"key":"B","label":"「不管换什么赛道，我都有一群信任我、愿意看我说话的人」","scores":{"magnet":3,"closer":1}},{"key":"C","label":"「哪怕从零开始，我也有本事在 7 天内谈回第一笔钱」","scores":{"closer":3,"magnet":1}},{"key":"D","label":"「账户里有够花一两年的现金垫底，且每个月有稳定的正现金流」","scores":{"anchor":3,"closer":1}}]},{"id":26,"stage":"底盘与安全感","sceneHint":"badge","prompt":"如果明天有一份年薪涨 35% 的大厂核心岗 Offer，和一笔够撑一年的启动金，你会更犹豫哪一边？","options":[{"key":"A","label":"先拿大厂 Offer 攒顶级案例和背书，手艺更硬了随时能单飞","scores":{"maker":2,"anchor":2}},{"key":"B","label":"选大厂，但下班同步经营个人表达，不想把影响力完全锁在公司里","scores":{"magnet":3,"anchor":1}},{"key":"C","label":"认真算启动金能试错几轮：只要能跑出自己的现金流，不想再卖固定工时","scores":{"closer":3,"magnet":1}},{"key":"D","label":"毫不犹豫选涨薪 35% 的 Offer，把多余收入做稳健配置更安心","scores":{"anchor":3,"closer":1}}]},{"id":27,"stage":"底盘与安全感","sceneHint":"lamp","prompt":"做一件事做了半年还在盈亏平衡线附近徘徊，让你决定继续坚持的理由通常是？","options":[{"key":"A","label":"老客户复购率和好评都在涨，说明产品真解决了问题","scores":{"maker":3,"anchor":1}},{"key":"B","label":"内容影响力和自然咨询越来越密，势能已经在往上走了","scores":{"magnet":3,"closer":1}},{"key":"C","label":"只要客单价或转化率再调高一点点，立刻就能跨过赚钱拐点","scores":{"closer":3,"magnet":1}},{"key":"D","label":"成本被控制在极低水平，没有伤筋动骨，还在我的止损计划内","scores":{"anchor":3,"closer":1}}]},{"id":28,"stage":"长期野心","sceneHint":"notebook","prompt":"想象三年后的某天下午 3 点，你理想中正在干嘛？","options":[{"key":"A","label":"在安静的工作室或咖啡馆，专注打磨一个署名自己的代表作","scores":{"maker":3,"magnet":1}},{"key":"B","label":"刚拍完一条轻松自然的分享，手机里陆续弹出新合作和订单提醒","scores":{"magnet":3,"closer":1}},{"key":"C","label":"刚谈下一笔高客单合作，手里同时跑着两三条能自动进账的小业务","scores":{"closer":3,"anchor":1}},{"key":"D","label":"拿着体面且高确定性的回报，工作和生活分得清清楚楚，准点下班","scores":{"anchor":3,"maker":1}}]},{"id":29,"stage":"长期野心","sceneHint":"magnifier","prompt":"如果允许你只选一项超能力，立刻点满，你会选？","options":[{"key":"A","label":"看一眼就能做出比市面好两倍的爆品和极致体验","scores":{"maker":3,"closer":1}},{"key":"B","label":"随手发的内容都能精准击中人心，自带源源不断的自然流量","scores":{"magnet":3,"closer":1}},{"key":"C","label":"任何好东西到我手里都能定对价格、快速卖出高复购","scores":{"closer":3,"anchor":1}},{"key":"D","label":"能把杂乱的项目一键理顺成低风险、可复制的稳定系统","scores":{"anchor":3,"maker":1}}]},{"id":30,"stage":"最后确认","sceneHint":"stamp","prompt":"诚实问自己最后一句：此刻你最想从工作里换回来的，排第一的是什么？","options":[{"key":"A","label":"做出让自己骄傲的真东西，不被敷衍和粗糙裹挟","scores":{"maker":3,"anchor":1}},{"key":"B","label":"按自己的审美和节奏活，被同频的人看见并买单","scores":{"magnet":3,"maker":1}},{"key":"C","label":"把收入上限握在自己手里，多劳多得、真金白银说了算","scores":{"closer":3,"magnet":1}},{"key":"D","label":"长期可控的踏实生活，既有体面收入也有不被焦虑吞没的余地","scores":{"anchor":3,"maker":1}}]}],"archetypes":[{"id":"solo-craftsman","primaryDim":"maker","secondaryDim":"closer","name":"小而精的手艺型单干者","badge":"产品化单干 · 高客单手艺人","direction":"适合单干（先产品化，再慢慢放大）","soloFitBase":84,"verdict":"你不怕苦、不怕钻研，怕的是替平庸打工；只要把你的手艺装进「明码标价的小成品」里，一个人就能活成一家高利润小店。","summary":"你兼具扎实的交付底盘与务实的变现意识，最适合跳过无休止的纯时间换钱，把专业能力封装成标准化的数字产品、小工具、定制小样或轻咨询。","sweetSpots":["个人工作室 / 高复购小众定制（设计、开发、文案、专业顾问）","可复用数字产品与自动化工具（低边际成本，睡后也能成交）","垂直技能小班课或模板套件，先用低价小样验证再推高价定制"],"drains":["靠拼时长、走流程、反复内耗汇报的大公司螺丝钉岗位","纯靠低价走量、毫无技术门槛的恶性内卷赛道"],"backupDirection":"在强调交付质量的小而美精品公司担任核心专家/主理人，拿高底薪加项目分红。","moneyLeak":"容易陷入「再打磨一版才上线」的完美主义，在没人验证前花掉过多沉没时间；也容易因不好意思涨价而长期低估交付价值。","plan90":[{"phase":"第 1–30 天","action":"挑出你最拿手的一件事，封装成一个 30 分钟内能讲清、有明确标价的最小成品（哪怕只卖 0.33–29.9 元先跑通首单）。"},{"phase":"第 31–60 天","action":"把每次交付的真实前后对比整理成 10 篇过程记录公开展示，让精准客户带着需求来找你。"},{"phase":"第 61–90 天","action":"把重复工作做成标准模板，砍掉最低利润的杂单，给主力服务提价 20%–30%。"}],"shareQuote":"原来我不是不能吃苦，只是更适合把硬手艺做成自己的小盘子。"},{"id":"craft-specialist","primaryDim":"maker","secondaryDim":"anchor","name":"高杠杆专业深耕者","badge":"平台借力 + 副业蓄水","direction":"主业借平台吃红利，副业做标准化作品","soloFitBase":58,"verdict":"你真正的王牌是稀缺手艺，不是天天在外面抛头露面扯嗓子喊单；别急着裸辞，用好平台的稳定现金流，悄悄把作品做成你的第二张王牌。","summary":"你追求扎实交付与可控秩序，大平台或成熟团队能替你挡掉获客与现金流波动，让你把精力集中花在建立专业护城河上；与此同时，你有极强的潜力靠标准化作品在业余跑出第二曲线。","sweetSpots":["技术/设计/研发/内容品控等强专业壁垒的核心岗位","与擅长获客和谈单的搭档合作，你负责核心产品与交付托底","下班后做不依赖高频社交的标准化数字资产（模板、素材、轻量工具）"],"drains":["没有备用金就直接裸辞，一个人同时硬扛拍视频、找客户和催收款","边界模糊、天天要靠应酬和画大饼拿结果的纯商务岗"],"backupDirection":"积累 3–5 个行业标杆案例后，转型高客单独立顾问，只接熟客与转介绍。","moneyLeak":"容易把「专业强」误以为「客户会自动找上门」，忽略展示窗口；也容易在不够稳妥的副业上一次性砸太多启动成本。","plan90":[{"phase":"第 1–30 天","action":"先盘点一份带真实成果的个人作品集，把原本锁在公司电脑里的能力抽象成可展示的公开样本。"},{"phase":"第 31–60 天","action":"不辞职，利用周末跑通一个零囤货、零社交负担的小成品，目标只收 5 笔陌生人付款。"},{"phase":"第 61–90 天","action":"主动认识 1–2 位擅长流量或谈单的朋友，试着合作一单分工明确的小项目。"}],"shareQuote":"不盲目裸辞，先把硬手艺装进作品集，稳稳搭出第二条现金流。"},{"id":"content-studio","primaryDim":"magnet","secondaryDim":"maker","name":"自带审美的个人 IP 造物主","badge":"内容获客 · 风格变现","direction":"极适合一人品牌 / 内容驱动轻单干","soloFitBase":88,"verdict":"你的审美、表达和真实生活感本身就是稀缺货；待在只看统一模板的环境里太委屈你，你生来适合让同频的人因为喜欢你，顺手为你的作品买单。","summary":"你天生有「把普通日常讲出味道」的表达嗅觉，又能做出有质感的东西。只要找到一条轻交付的产品线，你的内容就是永不打烊的门店橱窗。","sweetSpots":["小红书/抖音风格化个人账号 + 低门槛数字产品或小众好物","品牌视觉、企划、创意内容等以审美与网感见长的独立工作室","小而美主理人路线：用真实创作过程自然种草，高粘性复购"],"drains":["禁止个人风格、只准套陈旧公文模板的机械执行岗位","完全脱离内容和人情味、纯拼冷冰冰参数价格的批发买卖"],"backupDirection":"去重视品牌调性的新消费团队做内容主理人/创意操盘手，同时保留个人署名权。","moneyLeak":"容易只顾着做「点赞高的好看内容」，却忘了放清晰的成交入口和产品承接，流量来了又白白流走。","plan90":[{"phase":"第 1–30 天","action":"锁定一个你每天聊都不腻的细分主题，统一封面视觉风格，稳定输出 12 篇真内容。"},{"phase":"第 31–60 天","action":"给主页配一款低门槛「钩子产品」（如 0.33–9.9 元轻量体验品），测试从内容到下单的完整链路。"},{"phase":"第 61–90 天","action":"复盘数据最好的 3 篇笔记，把同款结构模板化，减少靠灵感硬憋的波动。"}],"shareQuote":"原来我的审美和表达不是爱折腾，而是天然能聚人的个人招牌。"},{"id":"traffic-deal-maker","primaryDim":"magnet","secondaryDim":"closer","name":"天生的流量型操盘手","badge":"高敏变现 · 轻资产单干","direction":"非常适合单干 / 轻创业 / 流量变现","soloFitBase":92,"verdict":"你既懂人心又敢谈钱，是人群里少有的「能把注意力直接变成真金白银」的选手；替别人打固定死工资，你的天赋至少浪费了一半。","summary":"你对热点、人群情绪和成交路径高度敏锐，执行果断、不畏惧测试和曝光。你最适合轻资产快跑模式：先测需求、先收钱、再迭代优化。","sweetSpots":["自媒体流量矩阵 + 轻数字产品/精选好物/分销带货","帮好产品找客户：做品牌增长顾问、渠道分销或资源撮合","快速验证型一人公司：多小项目测跑，哪个出单立刻放大哪个"],"drains":["回报封顶、干多干少一个样的纯职能后勤岗位","需要连续闭关半年不和市场接触、纯靠漫长研发的重资产项目"],"backupDirection":"加入高提成、强结果导向的增长/BD/商业化团队，拿利润分成。","moneyLeak":"容易同时开太多新摊子，导致前端热闹但后端交付与复购跟不上；也可能在起量后忽略现金流安全垫。","plan90":[{"phase":"第 1–30 天","action":"只选 1 个最小闭环赛道，7 天内跑通「内容引流 → 下单成交」，用真实付款代替纸上推演。"},{"phase":"第 31–60 天","action":"把交付环节彻底标准化或轻外包，保证前端爆单时体验不塌方。"},{"phase":"第 61–90 天","action":"建立复购清单和老客沉淀，把赚到的净利润划出 30% 做固定安全垫。"}],"shareQuote":"懂人心又敢要价，我的主场从来不是领死工资，而是亲自下场跑闭环。"},{"id":"cashflow-hunter","primaryDim":"closer","secondaryDim":"anchor","name":"务实的现金流掌舵手","badge":"精算变现 · 稳健生意人","direction":"适合务实型单干或高提成核心业务岗","soloFitBase":81,"verdict":"你不吃画大饼那一套，也不爱虚头巴脑的虚名；只要算得清账、看得到真金白银和可控风险，你能把一门小生意做得很滋润。","summary":"你把商业敏锐度和风控意识结合得极好：既敢开口谈条件、抓刚需成交，又懂得算成本、设止损。你是那种闷声发财、活得最久的稳健派。","sweetSpots":["高刚需细分赛道电商/闲鱼/小红书个人售卖（拼选品、周转与毛利）","B 端服务撮合、代理分销或结果付费型商业顾问","大公司里带清晰提成和利润分红的业务负责人岗位"],"drains":["只讲情怀不谈利润、投入产出完全算不清的盲目创业","没有绩效弹性、靠资历熬年头的低成长岗位"],"backupDirection":"在成熟赚钱的业务里担任销售管理/运营操盘，积累客户池后独立做垂直细分。","moneyLeak":"容易过度追求立竿见影的短平快单子，忽视内容品牌与长期复利资产，久了容易觉得「手停口停」。","plan90":[{"phase":"第 1–30 天","action":"用一张表筛出 3 个低本高毛利的小需求，各投不超过 500 元做真实成交测试。"},{"phase":"第 31–60 天","action":"砍掉另外 2 个，把全部精力压在转化最高、售后最轻的那 1 个单品上。"},{"phase":"第 61–90 天","action":"补上一条内容展示线，用真实案例和买家反馈替你降低获客成本。"}],"shareQuote":"不追虚名、只算明白账，稳稳落袋的现金流才是最踏实的底气。"},{"id":"steady-architect","primaryDim":"anchor","secondaryDim":"maker","name":"稳盘型秩序建构者","badge":"长期复利 · 低压稳赢","direction":"优选高确定性主业 + 低风险自动化副业","soloFitBase":46,"verdict":"别被「人人必须裸辞单干」的焦虑带偏——你的天赋在于把系统搭稳、把波动熨平；先守住体面主业，再让副业像小树一样慢慢长，你反而走得比多数人更远。","summary":"你擅长规划、控节奏、守住质量与生活边界。盲目跳进全无保障的裸辞只会白白消耗你的判断力；相反，在稳定底盘上叠加一份可复制、低维护的轻副业，才是你的最优解。","sweetSpots":["大平台/优质企业里的项目统筹、运营体系、产品/研发骨干","可长期积累复利的低波动副业（标准数字商品、工具型账号、知识整理）","以固定节奏推进的兼职专业交付，不拼熬夜、不赌运气"],"drains":["现金流断断续续、每天靠抢热点和情绪硬撑的高波动裸辞","权责不清、天天救火的混乱草台班子"],"backupDirection":"做擅长冲锋的创业者的二号位/运营合伙人，把对方的创意变成能长期赚钱的制度。","moneyLeak":"容易因为「再观望一下、等条件完美再动」而错过低成本试错窗口，其实 0 风险的小验证完全可以今天就开始。","plan90":[{"phase":"第 1–30 天","action":"把主业做到省力可控，同时建立 6–12 个月生活备用金，彻底消除焦虑源。"},{"phase":"第 31–60 天","action":"选一个零囤货、不露脸也能跑的小项目（如数字资料、自动工具），每周固定投入 4 小时。"},{"phase":"第 61–90 天","action":"用表格记录时薪和复购率，只保留「一次做好、多次售卖」的省心资产。"}],"shareQuote":"不被单干焦虑绑架，守住稳健主业、悄悄养出复利小资产，才是我的赢法。"},{"id":"hybrid-navigator","primaryDim":"anchor","secondaryDim":"closer","name":"进退有度的双轨操盘者","badge":"主业稳底盘 · 副业测增量","direction":"最佳路线：打工养盘 + 副业跑正后再切换","soloFitBase":66,"verdict":"你既想要掌控人生的自由，又清醒地知道现金流不能断；对你来说最好的策略不是二选一，而是「用公司发你的工资，资助你跑出自己的小生意」。","summary":"你头脑清醒、计算务实，对风险有天然的边界感。只要副业还没有连续 3 个月稳定覆盖生活开销，你不会冲动拍脑袋；而一旦跑通模型，你的落地效率会惊人地高。","sweetSpots":["主业保留现金流，副业切入小红书/闲鱼轻商品、信息差服务或小工具","大公司里的商业运营、供应链、利润中心负责人","低门槛、快回款的标准化小单业务，用数据决定是否加码"],"drains":["没验证商业模式就辞职租办公室、重资产赌一把","把全部业余时间耗在永远不会涨薪也无法迁移的内耗加班上"],"backupDirection":"在主业争取更高薪资/弹性办公，用多余现金流配置稳健副业或合伙入股。","moneyLeak":"容易在「要不要离职」的反复纠结里消耗心力，其实设一条清晰的财务触发线（如副业连续 3 月超过月薪 70%）就能彻底解脱。","plan90":[{"phase":"第 1–30 天","action":"给自己写一条硬指标：副业月净利稳定达到多少钱才考虑全职，从此不再每天精神内耗。"},{"phase":"第 31–60 天","action":"选一个晚上和周末就能交付的小项目，把引流、下单、交付全部跑成半自动流程。"},{"phase":"第 61–90 天","action":"复盘投入产出比，把跑通的副业复制到第二个平台，放大确定性收入。"}],"shareQuote":"打工和单干不是生死二选一，用稳底盘养出自由盘，进退都在我手里。"},{"id":"versatile-founder","primaryDim":"closer","secondaryDim":"maker","name":"全链路一人公司潜质者","badge":"能做能卖 · 闭环选手","direction":"高度适合单干 / 独立产品主理人","soloFitBase":89,"verdict":"能亲手把东西做出来的人很多，能把东西卖出去的人也不少，但两件事都能自己打通的稀缺选手——你本来就长了一副独立做盘子的骨相。","summary":"你既有动手造物的落地力，又有把产品推进成交的商业狠劲。你不需要等待庞大团队，一个人加一套顺手工具，就能在细分需求里切出漂亮利润。","sweetSpots":["独立开发者 / 独立设计师 / 垂直数字产品主理人","自己建小而美产品矩阵：低价引流品 + 中价主力品 + 高价定制","轻量咨询或代运营工作室，直接按商业结果收费"],"drains":["分工过细、只能看见产业链 5% 角落的僵化岗位","漫长无决策权的纯执行外包，越干越消磨主动性"],"backupDirection":"加入早期精干团队担任核心合伙人或 0-1 业务负责人，拿明确股权/分红。","moneyLeak":"什么都能自己扛反而容易过度亲力亲为，忙成高薪个体户；学会把重复环节自动化，你的收入才会跳级。","plan90":[{"phase":"第 1–30 天","action":"挑一个你 3 天内能做出小样、且别人愿意立刻花小钱试水的细分痛点直接上线。"},{"phase":"第 31–60 天","action":"把 80% 精力放在打通前端稳定流量来源上，别只靠偶尔爆发的运气。"},{"phase":"第 61–90 天","action":"搭一套可复用的出图/交付自动化流程，把单个产品的成功方法论复制到第 2、第 3 个产品。"}],"shareQuote":"能自己造物，也能自己卖出去——我的底牌从来就是完整跑通闭环。"}],"xhs":{"coverLines":["你适合打工","还是单干？"],"coverSub":"30 道真实情境 · 测出你的搞钱舒适区","coverStamp":"30 题 · 四维坐标测算","hookQuestions":[1,4,8,11,21,26],"previewArchetypeId":"solo-craftsman","previewScores":{"maker":86,"magnet":72,"closer":80,"anchor":58},"noteTitle":"别盲目裸辞！先做完这 6 题，看你适合打工还是单干","altTitles":["30 道真实情境测完才懂：有人单干越做越顺，有人打工反而赚更多","老想辞职单干但又不敢？先测测你的「四维搞钱底盘」"],"noteBody":["刷到太多「裸辞自由职业月入过万」的帖子，有时候真的会越看越焦虑。","其实打工和单干根本没有谁更高贵，差别只在于你的底盘更吃哪一口饭：是靠【造物力】打磨硬手艺，靠【获客力】聚同频的人，靠【成交力】快跑变现，还是靠【稳盘力】借平台吃长期复利。","我把身边转自由职业、做副业和留在大厂的朋友踩过的坑，整理成了一套 30 题四维测评。先把最有感触的 6 道试做题放图里，大家可以先在心里选一下：","选完直接把你的字母组合打在评论区（比如 A C B A D B），顺便 @点点 帮你先看个大概方向～","想直接测完整 30 题 + 生成专属四维雷达报告、90 天轻行动清单和晒图卡的姐妹，左下角 0.33 自取，手机点开就能测，不用下载也不用填隐私信息。"],"pinnedComment":"先做图里的 6 题！把你的 6 个字母发在评论区，顺手 @点点 看看你偏【造物 / 获客 / 成交 / 稳盘】哪一型👇 想一次测完 30 题拿完整雷达图和 90 天行动建议的，直接点左下角商品卡 0.33 就能打开玩～","sampleComments":[{"user":"林林想早睡","time":"12 分钟前","likes":36,"text":"A A B A A B！第 4 题和第 21 题直接戳我心窝子，明明想单干但真的怕光顾着打磨忘了卖货……@点点 救救孩子"},{"user":"咖啡加冰不加糖","time":"28 分钟前","likes":19,"text":"D D D D D D，笑死，我是纯纯稳盘型吧，还是老老实实主业拿工资下班搞点零成本副业更踏实"},{"user":"阿舟在攒作品集","time":"1 小时前","likes":24,"text":"测完 30 题出来是【小而精的手艺型单干者】，那个「最容易亏钱的一环」写得太准了，直接把我点醒"}],"tags":{"core":["#打工还是单干","#职业方向测试","#适合副业还是主业"],"longTail":["#普通人副业思路","#自由职业避坑","#职场清醒指南"],"interactive":["#趣味测试","#性格与搞钱","#自我探索"]},"product":{"title":"《你适合打工，还是单干？》完整 30 题四维测评 H5","subtitle":"手机直开 · 约 3 分钟 · 含四维雷达图与 90 天行动清单","price":"0.33","badge":"个人售卖 · 零门槛体验","highlights":["30 道原创职场与副业真实情境题，无贬义、不鸡汤","自动生成四维雷达图（造物力/获客力/成交力/稳盘力）","含适配方向、避坑提醒、最容易亏钱的一环与 90 天三步轻动作","支持一键保存 3:4 高阶杂志档案风晒图卡 PNG & 一键复制评论区文案"],"deliveryNote":"虚拟互动测评工具，下单后按指引打开网页即可无限次自测与保存结果卡；仅供自我探索与趣味参考。"}},"shortSlug":"work","archiveCode":"ISSUE NO.01 · CAREER MONOGRAPH","labName":"WORK ARCHITECTURE LAB"};
+window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 448\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"双轨罗盘与四维坐标刻度仪\">\n    <defs>\n      <linearGradient id=\"brassFill\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n        <stop offset=\"0%\" stop-color=\"#A8722E\" stop-opacity=\"0.22\"/>\n        <stop offset=\"100%\" stop-color=\"#A8722E\" stop-opacity=\"0.06\"/>\n      <\/linearGradient>\n    <\/defs>\n\n    <!-- Architectural Plate -->\n    <rect x=\"24\" y=\"16\" width=\"832\" height=\"416\" fill=\"#FFFFFF\" stroke=\"#151619\" stroke-width=\"1.4\"/>\n    <g opacity=\"0.72\"><line x1=\"24\" y1=\"16\" x2=\"24\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"56\" y1=\"16\" x2=\"56\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"88\" y1=\"16\" x2=\"88\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"120\" y1=\"16\" x2=\"120\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"152\" y1=\"16\" x2=\"152\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"184\" y1=\"16\" x2=\"184\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"216\" y1=\"16\" x2=\"216\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"248\" y1=\"16\" x2=\"248\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"280\" y1=\"16\" x2=\"280\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"312\" y1=\"16\" x2=\"312\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"344\" y1=\"16\" x2=\"344\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"376\" y1=\"16\" x2=\"376\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"408\" y1=\"16\" x2=\"408\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"440\" y1=\"16\" x2=\"440\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"472\" y1=\"16\" x2=\"472\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"504\" y1=\"16\" x2=\"504\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"536\" y1=\"16\" x2=\"536\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"568\" y1=\"16\" x2=\"568\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"600\" y1=\"16\" x2=\"600\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"632\" y1=\"16\" x2=\"632\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"664\" y1=\"16\" x2=\"664\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"696\" y1=\"16\" x2=\"696\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"728\" y1=\"16\" x2=\"728\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"760\" y1=\"16\" x2=\"760\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"792\" y1=\"16\" x2=\"792\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"824\" y1=\"16\" x2=\"824\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"856\" y1=\"16\" x2=\"856\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"16\" x2=\"856\" y2=\"16\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"48\" x2=\"856\" y2=\"48\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"80\" x2=\"856\" y2=\"80\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"112\" x2=\"856\" y2=\"112\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"144\" x2=\"856\" y2=\"144\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"176\" x2=\"856\" y2=\"176\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"208\" x2=\"856\" y2=\"208\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"240\" x2=\"856\" y2=\"240\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"272\" x2=\"856\" y2=\"272\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"304\" x2=\"856\" y2=\"304\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"336\" x2=\"856\" y2=\"336\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"368\" x2=\"856\" y2=\"368\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"400\" x2=\"856\" y2=\"400\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><line x1=\"24\" y1=\"432\" x2=\"856\" y2=\"432\" stroke=\"#E5E3DD\" stroke-width=\"0.9\"/><\/g>\n\n    <!-- Corner Registration Marks -->\n    <g stroke=\"#151619\" stroke-width=\"1.4\">\n      <path d=\"M 12 16 L 20 16 M 24 4 L 24 12\"/>\n      <path d=\"M 860 16 L 868 16 M 856 4 L 856 12\"/>\n      <path d=\"M 12 432 L 20 432 M 24 436 L 24 444\"/>\n      <path d=\"M 860 432 L 868 432 M 856 436 L 856 444\"/>\n    <\/g>\n\n    <!-- Left Architectural Specification Column -->\n    <rect x=\"44\" y=\"38\" width=\"276\" height=\"372\" fill=\"#FFFFFF\" fill-opacity=\"0.94\" stroke=\"#D4CFC4\" stroke-width=\"1.1\"/>\n    <line x1=\"44\" y1=\"86\" x2=\"320\" y2=\"86\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <rect x=\"44\" y=\"38\" width=\"6\" height=\"48\" fill=\"#A8722E\"/>\n    <text x=\"62\" y=\"61\" fill=\"#151619\" font-size=\"13\" font-weight=\"700\" font-family=\"Consolas, monospace\" letter-spacing=\"1.8\">DUAL-TRACK COMPASS<\/text>\n    <text x=\"62\" y=\"77\" fill=\"#7A7D85\" font-size=\"11\" font-family=\"Consolas, monospace\" letter-spacing=\"1.2\">CAREER VECTOR · FIG 01<\/text>\n\n    <!-- Track A: System Track -->\n    <text x=\"58\" y=\"122\" fill=\"#7A7D85\" font-size=\"11\" font-family=\"Consolas, monospace\" letter-spacing=\"1.5\">TRACK 01 · SYSTEM<\/text>\n    <text x=\"58\" y=\"143\" fill=\"#151619\" font-size=\"16\" font-weight=\"700\" font-family=\"'Noto Sans SC','Microsoft YaHei',sans-serif\">平台稳盘轨<\/text>\n    <text x=\"304\" y=\"143\" text-anchor=\"end\" fill=\"#151619\" font-size=\"13\" font-weight=\"700\" font-family=\"Consolas, monospace\">0.58<\/text>\n    <rect x=\"58\" y=\"158\" width=\"246\" height=\"16\" fill=\"#F2F0EB\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <rect x=\"58\" y=\"158\" width=\"144\" height=\"16\" fill=\"#151619\"/>\n    <line x1=\"202\" y1=\"152\" x2=\"202\" y2=\"180\" stroke=\"#151619\" stroke-width=\"1.5\"/>\n    <line x1=\"58\" y1=\"186\" x2=\"58\" y2=\"196\" stroke=\"#151619\" stroke-width=\"1.3\" opacity=\"0.5\"/><line x1=\"70\" y1=\"186\" x2=\"70\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"82\" y1=\"186\" x2=\"82\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"94\" y1=\"186\" x2=\"94\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"106\" y1=\"186\" x2=\"106\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"118\" y1=\"186\" x2=\"118\" y2=\"196\" stroke=\"#151619\" stroke-width=\"1.3\" opacity=\"0.5\"/><line x1=\"130\" y1=\"186\" x2=\"130\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"142\" y1=\"186\" x2=\"142\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"154\" y1=\"186\" x2=\"154\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"166\" y1=\"186\" x2=\"166\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"178\" y1=\"186\" x2=\"178\" y2=\"196\" stroke=\"#151619\" stroke-width=\"1.3\" opacity=\"0.5\"/><line x1=\"190\" y1=\"186\" x2=\"190\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"202\" y1=\"186\" x2=\"202\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"214\" y1=\"186\" x2=\"214\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"226\" y1=\"186\" x2=\"226\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"238\" y1=\"186\" x2=\"238\" y2=\"196\" stroke=\"#151619\" stroke-width=\"1.3\" opacity=\"0.5\"/><line x1=\"250\" y1=\"186\" x2=\"250\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"262\" y1=\"186\" x2=\"262\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"274\" y1=\"186\" x2=\"274\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"286\" y1=\"186\" x2=\"286\" y2=\"191\" stroke=\"#151619\" stroke-width=\"0.8\" opacity=\"0.5\"/><line x1=\"298\" y1=\"186\" x2=\"298\" y2=\"196\" stroke=\"#151619\" stroke-width=\"1.3\" opacity=\"0.5\"/>\n\n    <!-- Track B: Solo Vector -->\n    <text x=\"58\" y=\"218\" fill=\"#A8722E\" font-size=\"11\" font-weight=\"700\" font-family=\"Consolas, monospace\" letter-spacing=\"1.5\">TRACK 02 · SOLO VECTOR<\/text>\n    <text x=\"58\" y=\"239\" fill=\"#151619\" font-size=\"16\" font-weight=\"700\" font-family=\"'Noto Sans SC','Microsoft YaHei',sans-serif\">独立造物变现轨<\/text>\n    <text x=\"304\" y=\"239\" text-anchor=\"end\" fill=\"#A8722E\" font-size=\"13\" font-weight=\"700\" font-family=\"Consolas, monospace\">0.84<\/text>\n    <rect x=\"58\" y=\"246\" width=\"246\" height=\"10\" fill=\"#F7F1E8\" stroke=\"#A8722E\" stroke-opacity=\"0.35\" stroke-width=\"1\"/>\n    <rect x=\"58\" y=\"246\" width=\"206\" height=\"10\" fill=\"#A8722E\"/>\n    <polygon points=\"264,240 270,251 264,262 258,251\" fill=\"#A8722E\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"/>\n    <line x1=\"58\" y1=\"258\" x2=\"58\" y2=\"268\" stroke=\"#A8722E\" stroke-width=\"1.3\" opacity=\"0.65\"/><line x1=\"70\" y1=\"258\" x2=\"70\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"82\" y1=\"258\" x2=\"82\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"94\" y1=\"258\" x2=\"94\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"106\" y1=\"258\" x2=\"106\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"118\" y1=\"258\" x2=\"118\" y2=\"268\" stroke=\"#A8722E\" stroke-width=\"1.3\" opacity=\"0.65\"/><line x1=\"130\" y1=\"258\" x2=\"130\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"142\" y1=\"258\" x2=\"142\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"154\" y1=\"258\" x2=\"154\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"166\" y1=\"258\" x2=\"166\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"178\" y1=\"258\" x2=\"178\" y2=\"268\" stroke=\"#A8722E\" stroke-width=\"1.3\" opacity=\"0.65\"/><line x1=\"190\" y1=\"258\" x2=\"190\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"202\" y1=\"258\" x2=\"202\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"214\" y1=\"258\" x2=\"214\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"226\" y1=\"258\" x2=\"226\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"238\" y1=\"258\" x2=\"238\" y2=\"268\" stroke=\"#A8722E\" stroke-width=\"1.3\" opacity=\"0.65\"/><line x1=\"250\" y1=\"258\" x2=\"250\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"262\" y1=\"258\" x2=\"262\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"274\" y1=\"258\" x2=\"274\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"286\" y1=\"258\" x2=\"286\" y2=\"263\" stroke=\"#A8722E\" stroke-width=\"0.8\" opacity=\"0.65\"/><line x1=\"298\" y1=\"258\" x2=\"298\" y2=\"268\" stroke=\"#A8722E\" stroke-width=\"1.3\" opacity=\"0.65\"/>\n\n    <!-- 4-Dimension Index Matrix -->\n    <line x1=\"58\" y1=\"294\" x2=\"304\" y2=\"294\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <g font-family=\"Consolas, monospace\" font-size=\"11.5\">\n      <text x=\"58\" y=\"318\" fill=\"#A8722E\" font-weight=\"700\">01<\/text>\n      <text x=\"82\" y=\"318\" fill=\"#151619\" font-family=\"'Noto Sans SC','Microsoft YaHei',sans-serif\" font-weight=\"600\">造物力<\/text>\n      <text x=\"166\" y=\"318\" fill=\"#7A7D85\">MAKER<\/text>\n      <text x=\"304\" y=\"318\" text-anchor=\"end\" fill=\"#151619\" font-weight=\"700\">N · 00°<\/text>\n\n      <text x=\"58\" y=\"344\" fill=\"#A8722E\" font-weight=\"700\">02<\/text>\n      <text x=\"82\" y=\"344\" fill=\"#151619\" font-family=\"'Noto Sans SC','Microsoft YaHei',sans-serif\" font-weight=\"600\">获客力<\/text>\n      <text x=\"166\" y=\"344\" fill=\"#7A7D85\">MAGNET<\/text>\n      <text x=\"304\" y=\"344\" text-anchor=\"end\" fill=\"#151619\" font-weight=\"700\">E · 90°<\/text>\n\n      <text x=\"58\" y=\"370\" fill=\"#A8722E\" font-weight=\"700\">03<\/text>\n      <text x=\"82\" y=\"370\" fill=\"#151619\" font-family=\"'Noto Sans SC','Microsoft YaHei',sans-serif\" font-weight=\"600\">成交力<\/text>\n      <text x=\"166\" y=\"370\" fill=\"#7A7D85\">CLOSER<\/text>\n      <text x=\"304\" y=\"370\" text-anchor=\"end\" fill=\"#151619\" font-weight=\"700\">S · 180°<\/text>\n\n      <text x=\"58\" y=\"396\" fill=\"#A8722E\" font-weight=\"700\">04<\/text>\n      <text x=\"82\" y=\"396\" fill=\"#151619\" font-family=\"'Noto Sans SC','Microsoft YaHei',sans-serif\" font-weight=\"600\">稳盘力<\/text>\n      <text x=\"166\" y=\"396\" fill=\"#7A7D85\">ANCHOR<\/text>\n      <text x=\"304\" y=\"396\" text-anchor=\"end\" fill=\"#151619\" font-weight=\"700\">W · 270°<\/text>\n    <\/g>\n\n    <!-- Right-Center Precision Compass Instrument -->\n    <circle cx=\"566\" cy=\"224\" r=\"168\" fill=\"#FFFFFF\" fill-opacity=\"0.88\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <circle cx=\"566\" cy=\"224\" r=\"152\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.3\"/>\n    <circle cx=\"566\" cy=\"224\" r=\"112\" fill=\"none\" stroke=\"#D4CFC4\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/>\n    <circle cx=\"566\" cy=\"224\" r=\"72\" fill=\"none\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <circle cx=\"566\" cy=\"224\" r=\"34\" fill=\"none\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/>\n    <line x1=\"566.00\" y1=\"86.00\" x2=\"566.00\" y2=\"72.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"578.64\" y1=\"79.55\" x2=\"579.25\" y2=\"72.58\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"591.18\" y1=\"81.20\" x2=\"592.39\" y2=\"74.31\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"603.53\" y1=\"83.94\" x2=\"605.34\" y2=\"77.18\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"615.59\" y1=\"87.74\" x2=\"617.99\" y2=\"81.17\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"627.28\" y1=\"92.59\" x2=\"630.24\" y2=\"86.24\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"635.00\" y1=\"104.49\" x2=\"642.00\" y2=\"92.36\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"649.17\" y1=\"105.22\" x2=\"653.18\" y2=\"99.49\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"659.20\" y1=\"112.92\" x2=\"663.70\" y2=\"107.56\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"668.53\" y1=\"121.47\" x2=\"673.48\" y2=\"116.52\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"677.08\" y1=\"130.80\" x2=\"682.44\" y2=\"126.30\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"684.78\" y1=\"140.83\" x2=\"690.51\" y2=\"136.82\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"685.51\" y1=\"155.00\" x2=\"697.64\" y2=\"148.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"697.41\" y1=\"162.72\" x2=\"703.76\" y2=\"159.76\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"702.26\" y1=\"174.41\" x2=\"708.83\" y2=\"172.01\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"706.06\" y1=\"186.47\" x2=\"712.82\" y2=\"184.66\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"708.80\" y1=\"198.82\" x2=\"715.69\" y2=\"197.61\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"710.45\" y1=\"211.36\" x2=\"717.42\" y2=\"210.75\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"704.00\" y1=\"224.00\" x2=\"718.00\" y2=\"224.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"710.45\" y1=\"236.64\" x2=\"717.42\" y2=\"237.25\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"708.80\" y1=\"249.18\" x2=\"715.69\" y2=\"250.39\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"706.06\" y1=\"261.53\" x2=\"712.82\" y2=\"263.34\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"702.26\" y1=\"273.59\" x2=\"708.83\" y2=\"275.99\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"697.41\" y1=\"285.28\" x2=\"703.76\" y2=\"288.24\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"685.51\" y1=\"293.00\" x2=\"697.64\" y2=\"300.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"684.78\" y1=\"307.17\" x2=\"690.51\" y2=\"311.18\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"677.08\" y1=\"317.20\" x2=\"682.44\" y2=\"321.70\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"668.53\" y1=\"326.53\" x2=\"673.48\" y2=\"331.48\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"659.20\" y1=\"335.08\" x2=\"663.70\" y2=\"340.44\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"649.17\" y1=\"342.78\" x2=\"653.18\" y2=\"348.51\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"635.00\" y1=\"343.51\" x2=\"642.00\" y2=\"355.64\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"627.28\" y1=\"355.41\" x2=\"630.24\" y2=\"361.76\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"615.59\" y1=\"360.26\" x2=\"617.99\" y2=\"366.83\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"603.53\" y1=\"364.06\" x2=\"605.34\" y2=\"370.82\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"591.18\" y1=\"366.80\" x2=\"592.39\" y2=\"373.69\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"578.64\" y1=\"368.45\" x2=\"579.25\" y2=\"375.42\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"566.00\" y1=\"362.00\" x2=\"566.00\" y2=\"376.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"553.36\" y1=\"368.45\" x2=\"552.75\" y2=\"375.42\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"540.82\" y1=\"366.80\" x2=\"539.61\" y2=\"373.69\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"528.47\" y1=\"364.06\" x2=\"526.66\" y2=\"370.82\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"516.41\" y1=\"360.26\" x2=\"514.01\" y2=\"366.83\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"504.72\" y1=\"355.41\" x2=\"501.76\" y2=\"361.76\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"497.00\" y1=\"343.51\" x2=\"490.00\" y2=\"355.64\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"482.83\" y1=\"342.78\" x2=\"478.82\" y2=\"348.51\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"472.80\" y1=\"335.08\" x2=\"468.30\" y2=\"340.44\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"463.47\" y1=\"326.53\" x2=\"458.52\" y2=\"331.48\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"454.92\" y1=\"317.20\" x2=\"449.56\" y2=\"321.70\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"447.22\" y1=\"307.17\" x2=\"441.49\" y2=\"311.18\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"446.49\" y1=\"293.00\" x2=\"434.36\" y2=\"300.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"434.59\" y1=\"285.28\" x2=\"428.24\" y2=\"288.24\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"429.74\" y1=\"273.59\" x2=\"423.17\" y2=\"275.99\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"425.94\" y1=\"261.53\" x2=\"419.18\" y2=\"263.34\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"423.20\" y1=\"249.18\" x2=\"416.31\" y2=\"250.39\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"421.55\" y1=\"236.64\" x2=\"414.58\" y2=\"237.25\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"428.00\" y1=\"224.00\" x2=\"414.00\" y2=\"224.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"421.55\" y1=\"211.36\" x2=\"414.58\" y2=\"210.75\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"423.20\" y1=\"198.82\" x2=\"416.31\" y2=\"197.61\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"425.94\" y1=\"186.47\" x2=\"419.18\" y2=\"184.66\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"429.74\" y1=\"174.41\" x2=\"423.17\" y2=\"172.01\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"434.59\" y1=\"162.72\" x2=\"428.24\" y2=\"159.76\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"446.49\" y1=\"155.00\" x2=\"434.36\" y2=\"148.00\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"447.22\" y1=\"140.83\" x2=\"441.49\" y2=\"136.82\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"454.92\" y1=\"130.80\" x2=\"449.56\" y2=\"126.30\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"463.47\" y1=\"121.47\" x2=\"458.52\" y2=\"116.52\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"472.80\" y1=\"112.92\" x2=\"468.30\" y2=\"107.56\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"482.83\" y1=\"105.22\" x2=\"478.82\" y2=\"99.49\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"497.00\" y1=\"104.49\" x2=\"490.00\" y2=\"92.36\" stroke=\"#151619\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"504.72\" y1=\"92.59\" x2=\"501.76\" y2=\"86.24\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"516.41\" y1=\"87.74\" x2=\"514.01\" y2=\"81.17\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"528.47\" y1=\"83.94\" x2=\"526.66\" y2=\"77.18\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"540.82\" y1=\"81.20\" x2=\"539.61\" y2=\"74.31\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/><line x1=\"553.36\" y1=\"79.55\" x2=\"552.75\" y2=\"72.58\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" opacity=\"0.55\"/>\n\n    <!-- Orthogonal Crosshairs -->\n    <line x1=\"566\" y1=\"48\" x2=\"566\" y2=\"400\" stroke=\"#151619\" stroke-width=\"1.1\" opacity=\"0.5\"/>\n    <line x1=\"384\" y1=\"224\" x2=\"748\" y2=\"224\" stroke=\"#151619\" stroke-width=\"1.1\" opacity=\"0.5\"/>\n    <!-- 45-degree diagonal drafting lines -->\n    <line x1=\"456\" y1=\"114\" x2=\"676\" y2=\"334\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" stroke-dasharray=\"4 5\"/>\n    <line x1=\"676\" y1=\"114\" x2=\"456\" y2=\"334\" stroke=\"#D4CFC4\" stroke-width=\"0.9\" stroke-dasharray=\"4 5\"/>\n\n    <!-- Baseline System Polygon (dashed graphite) -->\n    <polygon points=\"566.0,150.0 634.0,224.0 566.0,292.0 462.0,224.0\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.4\" stroke-dasharray=\"6 4\" opacity=\"0.45\"/>\n\n    <!-- Primary Solo Vector Polygon (antique brass) -->\n    <polygon points=\"566.0,102.0 672.0,224.0 566.0,338.0 484.0,224.0\" fill=\"url(#brassFill)\" stroke=\"#A8722E\" stroke-width=\"2.5\" stroke-linejoin=\"miter\"/>\n\n    <!-- Precision Compass Needle pointing to optimal vector (NE 38°) -->\n    <g transform=\"translate(566, 224) rotate(38)\">\n      <polygon points=\"0,-134 7,0 0,34 -7,0\" fill=\"#151619\" fill-opacity=\"0.1\"/>\n      <polygon points=\"0,-128 5.5,0 0,-6\" fill=\"#A8722E\"/>\n      <polygon points=\"0,-128 -5.5,0 0,-6\" fill=\"#151619\"/>\n      <line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"54\" stroke=\"#151619\" stroke-width=\"1.6\"/>\n      <circle cx=\"0\" cy=\"54\" r=\"3.5\" fill=\"#FFFFFF\" stroke=\"#151619\" stroke-width=\"1.4\"/>\n    <\/g>\n\n    <!-- Plot Vertices -->\n    <rect x=\"561.5\" y=\"97.5\" width=\"9\" height=\"9\" transform=\"rotate(45 566.0 102.0)\" fill=\"#FFFFFF\" stroke=\"#A8722E\" stroke-width=\"2.2\"/><rect x=\"667.5\" y=\"219.5\" width=\"9\" height=\"9\" transform=\"rotate(45 672.0 224.0)\" fill=\"#FFFFFF\" stroke=\"#A8722E\" stroke-width=\"2.2\"/><rect x=\"561.5\" y=\"333.5\" width=\"9\" height=\"9\" transform=\"rotate(45 566.0 338.0)\" fill=\"#FFFFFF\" stroke=\"#A8722E\" stroke-width=\"2.2\"/><rect x=\"479.5\" y=\"219.5\" width=\"9\" height=\"9\" transform=\"rotate(45 484.0 224.0)\" fill=\"#FFFFFF\" stroke=\"#A8722E\" stroke-width=\"2.2\"/>\n\n    <!-- Center Pivot Jewel -->\n    <circle cx=\"566\" cy=\"224\" r=\"7.5\" fill=\"#FFFFFF\" stroke=\"#151619\" stroke-width=\"2\"/>\n    <circle cx=\"566\" cy=\"224\" r=\"3\" fill=\"#A8722E\"/>\n\n    <!-- Compass Axis Labels -->\n    <g font-family=\"Consolas, monospace\" font-size=\"11\" font-weight=\"700\">\n      <rect x=\"510\" y=\"26\" width=\"112\" height=\"22\" fill=\"#FFFFFF\" stroke=\"#151619\" stroke-width=\"1\"/>\n      <text x=\"566\" y=\"41\" text-anchor=\"middle\" fill=\"#151619\" letter-spacing=\"1.2\">MAKER · 造物<\/text>\n\n      <rect x=\"510\" y=\"400\" width=\"112\" height=\"22\" fill=\"#FFFFFF\" stroke=\"#151619\" stroke-width=\"1\"/>\n      <text x=\"566\" y=\"415\" text-anchor=\"middle\" fill=\"#151619\" letter-spacing=\"1.2\">CLOSER · 成交<\/text>\n\n      <rect x=\"744\" y=\"212\" width=\"98\" height=\"24\" fill=\"#FFFFFF\" stroke=\"#A8722E\" stroke-width=\"1.1\"/>\n      <text x=\"793\" y=\"228\" text-anchor=\"middle\" fill=\"#A8722E\" letter-spacing=\"1\">MAGNET<\/text>\n\n      <rect x=\"336\" y=\"212\" width=\"92\" height=\"24\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1.1\"/>\n      <text x=\"382\" y=\"228\" text-anchor=\"middle\" fill=\"#7A7D85\" letter-spacing=\"1\">ANCHOR<\/text>\n    <\/g>\n\n    <!-- Top-right architectural callout -->\n    <polyline points=\"642,126 680,86 838,86\" fill=\"none\" stroke=\"#A8722E\" stroke-width=\"1.2\"/>\n    <circle cx=\"642\" cy=\"126\" r=\"3\" fill=\"#A8722E\"/>\n    <text x=\"838\" y=\"78\" text-anchor=\"end\" fill=\"#A8722E\" font-size=\"11\" font-weight=\"700\" font-family=\"Consolas, monospace\" letter-spacing=\"1\">OPTIMAL VECTOR 38°<\/text>\n    <text x=\"838\" y=\"102\" text-anchor=\"end\" fill=\"#7A7D85\" font-size=\"10\" font-family=\"Consolas, monospace\">30 ITEMS · 08 PROFILES<\/text>\n  <\/svg>";
+window.__MINI_DIAGRAMS__ = {"coffee":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <circle cx=\"70\" cy=\"43\" r=\"28\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.3\"/>\n        <circle cx=\"70\" cy=\"43\" r=\"18\" fill=\"none\" stroke=\"#D4CFC4\" stroke-width=\"1\" stroke-dasharray=\"2 3\"/>\n        <path d=\"M 70 15 A 28 28 0 0 1 98 43\" fill=\"none\" stroke=\"#A8722E\" stroke-width=\"3.2\"/>\n        <line x1=\"70\" y1=\"43\" x2=\"88\" y2=\"26\" stroke=\"#151619\" stroke-width=\"1.8\"/>\n        <circle cx=\"70\" cy=\"43\" r=\"3.2\" fill=\"#A8722E\"/>\n      \n  <\/svg>","badge":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <rect x=\"34\" y=\"14\" width=\"72\" height=\"58\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.3\"/>\n        <line x1=\"70\" y1=\"14\" x2=\"70\" y2=\"72\" stroke=\"#151619\" stroke-width=\"1\"/>\n        <line x1=\"34\" y1=\"43\" x2=\"106\" y2=\"43\" stroke=\"#151619\" stroke-width=\"1\"/>\n        <rect x=\"70\" y=\"14\" width=\"36\" height=\"29\" fill=\"#A8722E\" fill-opacity=\"0.16\"/>\n        <circle cx=\"88\" cy=\"28\" r=\"4.5\" fill=\"#A8722E\"/>\n        <circle cx=\"52\" cy=\"57\" r=\"3\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.4\"/>\n      \n  <\/svg>","notebook":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <rect x=\"28\" y=\"15\" width=\"84\" height=\"56\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.3\"/>\n        <line x1=\"80\" y1=\"15\" x2=\"80\" y2=\"71\" stroke=\"#151619\" stroke-width=\"1\"/>\n        <line x1=\"80\" y1=\"46\" x2=\"112\" y2=\"46\" stroke=\"#151619\" stroke-width=\"1\"/>\n        <rect x=\"28\" y=\"15\" width=\"52\" height=\"56\" fill=\"#A8722E\" fill-opacity=\"0.12\"/>\n        <line x1=\"38\" y1=\"30\" x2=\"70\" y2=\"30\" stroke=\"#151619\" stroke-width=\"1.4\"/>\n        <line x1=\"38\" y1=\"42\" x2=\"62\" y2=\"42\" stroke=\"#D4CFC4\" stroke-width=\"1.4\"/>\n        <rect x=\"86\" y=\"21\" width=\"18\" height=\"18\" fill=\"#A8722E\"/>\n      \n  <\/svg>","clock":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <path d=\"M 32 62 A 38 38 0 0 1 108 62\" fill=\"none\" stroke=\"#D4CFC4\" stroke-width=\"2.5\"/>\n        <path d=\"M 32 62 A 38 38 0 0 1 94 32\" fill=\"none\" stroke=\"#A8722E\" stroke-width=\"3\"/>\n        <line x1=\"70\" y1=\"62\" x2=\"92\" y2=\"34\" stroke=\"#151619\" stroke-width=\"2\"/>\n        <circle cx=\"70\" cy=\"62\" r=\"4\" fill=\"#151619\"/>\n        <circle cx=\"92\" cy=\"34\" r=\"3\" fill=\"#A8722E\"/>\n      \n  <\/svg>","lamp":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <circle cx=\"70\" cy=\"43\" r=\"30\" fill=\"none\" stroke=\"#D4CFC4\" stroke-width=\"1.1\"/>\n        <circle cx=\"70\" cy=\"43\" r=\"20\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.3\" stroke-dasharray=\"8 4\"/>\n        <circle cx=\"70\" cy=\"43\" r=\"10\" fill=\"#A8722E\" fill-opacity=\"0.18\" stroke=\"#A8722E\" stroke-width=\"1.6\"/>\n        <circle cx=\"70\" cy=\"43\" r=\"2.8\" fill=\"#A8722E\"/>\n      \n  <\/svg>","magnifier":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <rect x=\"30\" y=\"48\" width=\"9\" height=\"22\" fill=\"#D4CFC4\"/>\n        <rect x=\"46\" y=\"34\" width=\"9\" height=\"36\" fill=\"#151619\" fill-opacity=\"0.45\"/>\n        <rect x=\"62\" y=\"20\" width=\"9\" height=\"50\" fill=\"#A8722E\"/>\n        <rect x=\"78\" y=\"38\" width=\"9\" height=\"32\" fill=\"#151619\" fill-opacity=\"0.65\"/>\n        <rect x=\"94\" y=\"28\" width=\"9\" height=\"42\" fill=\"#151619\"/>\n        <line x1=\"22\" y1=\"70\" x2=\"118\" y2=\"70\" stroke=\"#151619\" stroke-width=\"1.3\"/>\n        <line x1=\"22\" y1=\"20\" x2=\"118\" y2=\"20\" stroke=\"#A8722E\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n      \n  <\/svg>","door":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <line x1=\"24\" y1=\"43\" x2=\"62\" y2=\"43\" stroke=\"#151619\" stroke-width=\"1.8\"/>\n        <polyline points=\"62,43 84,24 112,24\" fill=\"none\" stroke=\"#A8722E\" stroke-width=\"2.2\"/>\n        <polyline points=\"62,43 84,62 112,62\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/>\n        <circle cx=\"62\" cy=\"43\" r=\"4\" fill=\"#FFFFFF\" stroke=\"#151619\" stroke-width=\"1.8\"/>\n        <polygon points=\"116,24 108,20 108,28\" fill=\"#A8722E\"/>\n      \n  <\/svg>","coin":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <line x1=\"32\" y1=\"54\" x2=\"108\" y2=\"30\" stroke=\"#151619\" stroke-width=\"1.8\"/>\n        <polygon points=\"70,42 63,68 77,68\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.4\"/>\n        <rect x=\"28\" y=\"54\" width=\"14\" height=\"10\" fill=\"#151619\" fill-opacity=\"0.25\" stroke=\"#151619\" stroke-width=\"1.2\"/>\n        <circle cx=\"104\" cy=\"24\" r=\"7\" fill=\"#A8722E\" fill-opacity=\"0.2\" stroke=\"#A8722E\" stroke-width=\"1.8\"/>\n        <circle cx=\"70\" cy=\"42\" r=\"3\" fill=\"#A8722E\"/>\n      \n  <\/svg>","stamp":"<svg viewBox=\"0 0 140 86\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"2\" y=\"2\" width=\"136\" height=\"82\" fill=\"#FFFFFF\" stroke=\"#D4CFC4\" stroke-width=\"1\"/>\n    <line x1=\"2\" y1=\"43\" x2=\"138\" y2=\"43\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    <line x1=\"70\" y1=\"2\" x2=\"70\" y2=\"84\" stroke=\"#D4CFC4\" stroke-width=\"0.6\" stroke-dasharray=\"3 3\" opacity=\"0.7\"/>\n    \n        <polygon points=\"70,15 98,43 70,71 42,43\" fill=\"#A8722E\" fill-opacity=\"0.12\" stroke=\"#A8722E\" stroke-width=\"1.6\"/>\n        <rect x=\"54\" y=\"27\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#151619\" stroke-width=\"1.3\"/>\n        <circle cx=\"70\" cy=\"43\" r=\"3.5\" fill=\"#151619\"/>\n      \n  <\/svg>"};
+</script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="masthead-swatch"></span>
+      <span id="top-series">MOMO ARCHIVE · NO.01</span>
+    </div>
+    <div class="masthead-right" id="top-lab">BEHAVIORAL LAB</div>
+  </header>
+
+  <!-- Gate View (Optional Passkey Mode: ?gate=1 or mode='key') -->
+  <section id="view-gate" class="view hidden">
+    <div class="gate-card">
+      <div class="mono-kicker" id="gate-en">ACCESS VERIFICATION</div>
+      <h2 id="gate-title">口令校验</h2>
+      <p id="gate-hint">请输入订单附带的 6 位通行口令开启完整测评。</p>
+      <input id="gate-input" class="gate-input" type="text" maxlength="16" placeholder="输入口令如 MOMO01" autocomplete="off">
+      <div id="gate-err" class="gate-err"></div>
+      <button id="gate-submit" type="button" class="primary-btn"><span class="btn-dot"></span>解锁并进入测评</button>
+      <div class="disclaimer-note" id="gate-disclaimer"></div>
+    </div>
+  </section>
+
+  <!-- Welcome View -->
+  <section id="view-welcome" class="view">
+    <div class="editorial-header">
+      <div class="welcome-kicker-row">
+        <span class="mono-kicker" id="welcome-en">EDITION · 30 SCENARIOS</span>
+        <span class="stamp-tag" id="welcome-stamp">四维测算</span>
+      </div>
+      <h1 class="serif-title" id="welcome-title">加载中...</h1>
+      <div class="editorial-rule"></div>
+      <p class="welcome-sub" id="welcome-sub"></p>
+    </div>
+
+    <div class="hero-plate" id="hero-stage"></div>
+
+    <div class="spec-strip">
+      <div class="spec-cell"><b id="meta-qcount">30 题</b><span>真实情境量表</span></div>
+      <div class="spec-cell"><b id="meta-mins">3 MIN</b><span>预计完成耗时</span></div>
+      <div class="spec-cell"><b id="meta-types">10 档案</b><span>深度分类模型</span></div>
+    </div>
+
+    <div class="dim-grid" id="dim-preview"></div>
+
+    <button id="btn-start" type="button" class="primary-btn">
+      <span class="btn-dot"></span>开始完整 30 题档案测算 →
+    </button>
+
+    <div class="disclaimer-note" id="welcome-disclaimer"></div>
+  </section>
+
+  <!-- Question View -->
+  <section id="view-quiz" class="view hidden">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span class="stage-pill" id="q-stage">阶段一</span>
+        <span class="progress-count" id="q-progress-text">01 / 30</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="q-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num-block">
+          <div class="q-num" id="q-num">Q01</div>
+          <div class="q-sub-code" id="q-sub-code">SCENARIO RECORD</div>
+        </div>
+        <div class="q-mini-diagram" id="q-mini-scene"></div>
+      </div>
+
+      <h2 class="q-prompt" id="q-prompt"></h2>
+      <div class="options-list" id="q-options"></div>
+
+      <div class="q-nav">
+        <button id="btn-prev" type="button" class="q-back">← 上一题</button>
+        <span class="q-tip">按第一直觉选择 · 选中即进入下一题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result View -->
+  <section id="view-result" class="view hidden">
+    <div class="report-dossier">
+      <div class="dossier-bar">
+        <span id="res-archive-no">ARCHIVE DOSSIER · NO.01</span>
+        <span class="fit-badge" id="res-fit-pill">档案匹配</span>
+      </div>
+      <div class="dossier-body">
+        <div class="arch-meta-row">
+          <span class="arch-badge" id="res-badge">核心定位</span>
+        </div>
+        <h1 class="report-name" id="res-name"></h1>
+        <div class="report-direction" id="res-direction"></div>
+        <div class="verdict-box" id="res-verdict"></div>
+        <p class="summary-text" id="res-summary"></p>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h3>四维行为坐标分布</h3>
+        <span>4D METRIC</span>
+      </div>
+      <div class="radar-wrap" id="res-radar"></div>
+      <div class="bar-list" id="res-bars"></div>
+    </div>
+
+    <div id="res-dynamic-sections"></div>
+
+    <div class="action-stack">
+      <button id="btn-save-png" type="button" class="primary-btn accent-mode">
+        <span class="btn-dot"></span>一键保存 3:4 杂志档案晒图卡 PNG
+      </button>
+      <button id="btn-copy-share" type="button" class="secondary-btn">
+        复制小红书评论区晒图文案
+      </button>
+      <button id="btn-restart" type="button" class="ghost-btn">
+        重新测评一次
+      </button>
+    </div>
+
+    <div class="disclaimer-note" id="res-disclaimer"></div>
+  </section>
+</div>
+
+<!-- Export PNG Modal -->
+<div id="png-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <b>3:4 ARCHIVE CARD · 1080×1440</b>
+      <button id="btn-close-modal" type="button" class="modal-close">关闭 ✕</button>
+    </div>
+    <img id="png-preview-img" alt="测评档案结果卡">
+    <p class="modal-tip">已自动触发下载；手机端亦可直接长按上方图片保存至相册</p>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let QUIZ = null;
+  let answers = [];
+  let currentIndex = 0;
+  let lastReport = null;
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function showView(name) {
+    ['gate', 'welcome', 'quiz', 'result'].forEach((v) => {
+      $('view-' + v).classList.toggle('hidden', v !== name);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || '#A8722E').replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const n = parseInt(full, 16);
+    const r = (n >> 16) & 255;
+    const g = (n >> 8) & 255;
+    const b = n & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function buildRadarSVG(dimensions, pcts, theme) {
+    const ink = theme?.ink || '#151619';
+    const accent = theme?.accent || '#A8722E';
+    const aux = theme?.auxLine || '#D4CFC4';
+    const surface = theme?.surface || '#FFFFFF';
+
+    const cx = 250, cy = 172, maxR = 88;
+    const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+    const outerCircle = `<circle cx="${cx}" cy="${cy}" r="${maxR + 12}" fill="none" stroke="${aux}" stroke-width="0.9" stroke-dasharray="2 4"/>`;
+    const rings = [0.33, 0.66, 1.0].map((r) => {
+      const pts = angles.map((a) => `${(cx + Math.cos(a) * maxR * r).toFixed(1)},${(cy + Math.sin(a) * maxR * r).toFixed(1)}`).join(' ');
+      return `<polygon points="${pts}" fill="none" stroke="${r === 1 ? ink : aux}" stroke-opacity="${r === 1 ? 0.35 : 0.9}" stroke-width="${r === 1 ? 1.3 : 1}" stroke-dasharray="${r < 1 ? '3 3' : 'none'}"/>`;
+    }).join('');
+    const axes = angles.map((a) => `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * maxR).toFixed(1)}" y2="${(cy + Math.sin(a) * maxR).toFixed(1)}" stroke="${aux}" stroke-width="1.1"/>`).join('');
+
+    const vals = dimensions.map((d, i) => {
+      const pct = Math.max(20, Math.min(98, pcts[d.id] || 50));
+      const ratio = pct / 100;
+      return { x: cx + Math.cos(angles[i]) * maxR * ratio, y: cy + Math.sin(angles[i]) * maxR * ratio, pct, dim: d };
+    });
+    const poly = vals.map((v) => `${v.x.toFixed(1)},${v.y.toFixed(1)}`).join(' ');
+    const dots = vals.map((v) => `
+      <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="5.5" fill="${surface}" stroke="${accent}" stroke-width="2.4"/>
+      <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="2" fill="${accent}"/>
+    `).join('');
+
+    const labelPos = [
+      { x: cx, y: cy - maxR - 34, anchor: 'middle' },
+      { x: cx + maxR + 20, y: cy - 2, anchor: 'start' },
+      { x: cx, y: cy + maxR + 30, anchor: 'middle' },
+      { x: cx - maxR - 20, y: cy - 2, anchor: 'end' }
+    ];
+    const labels = vals.map((v, i) => {
+      const p = labelPos[i];
+      return `<g>
+        <text x="${p.x}" y="${p.y}" text-anchor="${p.anchor}" fill="${ink}" font-size="14.5" font-weight="700" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">${v.dim.name}</text>
+        <text x="${p.x}" y="${p.y + 19}" text-anchor="${p.anchor}" fill="${accent}" font-size="12.5" font-weight="700" font-family="Consolas, monospace">${v.dim.en || ''} ${v.pct}%</text>
+      </g>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 500 344" xmlns="http://www.w3.org/2000/svg">${outerCircle}${rings}${axes}<polygon points="${poly}" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="2.4" stroke-linejoin="miter"/>${dots}<circle cx="${cx}" cy="${cy}" r="3" fill="${ink}"/>${labels}</svg>`;
+  }
+
+  function defaultMiniSVG(theme) {
+    const ink = theme?.ink || '#151619';
+    const accent = theme?.accent || '#A8722E';
+    const aux = theme?.auxLine || '#D4CFC4';
+    return `<svg viewBox="0 0 140 86" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="136" height="82" fill="#FFFFFF" stroke="${aux}" stroke-width="1"/>
+      <polygon points="70,15 98,43 70,71 42,43" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.6"/>
+      <rect x="54" y="27" width="32" height="32" fill="none" stroke="${ink}" stroke-width="1.3"/>
+      <circle cx="70" cy="43" r="3.5" fill="${ink}"/>
+    </svg>`;
+  }
+
+  function applyTheme(quiz) {
+    const r = document.documentElement.style;
+    const t = quiz.theme || {};
+    const map = {
+      '--bg': t.bg,
+      '--surface': t.surface,
+      '--surface-subtle': t.surfaceSubtle,
+      '--grid-line': t.gridLine,
+      '--border': t.border,
+      '--border-strong': t.borderStrong,
+      '--ink': t.ink,
+      '--ink-soft': t.inkSoft,
+      '--mute': t.mute,
+      '--accent': t.accent,
+      '--accent-dark': t.accentDark,
+      '--accent-soft': t.accentSoft,
+      '--aux-line': t.auxLine
+    };
+    Object.entries(map).forEach(([k, v]) => { if (v) r.setProperty(k, v); });
+    if (t.bg) {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t.bg);
+      r.setProperty('--backdrop', t.styleId === 'swiss-burgundy' ? '#E4E7EE' : '#E7E5E0');
+    }
+    document.title = `${quiz.title} · MOMO 档案测评`;
+    $('top-series').textContent = quiz.archiveCode || `MOMO ARCHIVE · ${quiz.seriesNo || 'NO.01'}`;
+    $('top-lab').textContent = quiz.labName || 'BEHAVIORAL LAB';
+  }
+
+  function checkGate(quiz) {
+    const params = new URLSearchParams(window.location.search);
+    const gate = quiz.accessGate || { mode: 'open' };
+    const forceGate = params.get('gate') === '1';
+    if (gate.mode !== 'key' && !forceGate) return true;
+
+    const paramKey = (params.get(gate.paramName || 'k') || '').trim().toUpperCase();
+    const validSet = new Set((gate.validKeys || []).map((k) => String(k).toUpperCase()));
+    if (paramKey && validSet.has(paramKey)) return true;
+
+    $('gate-en').textContent = quiz.enTag || 'ACCESS CHECK';
+    $('gate-title').textContent = quiz.title;
+    $('gate-hint').textContent = gate.hint || '请输入订单附带的 6 位通行口令开始测评';
+    $('gate-disclaimer').textContent = quiz.disclaimer || '';
+    showView('gate');
+
+    $('gate-submit').onclick = () => {
+      const code = $('gate-input').value.trim().toUpperCase();
+      if (validSet.has(code)) {
+        $('gate-err').textContent = '';
+        showToast('口令校验通过');
+        showView('welcome');
+      } else {
+        $('gate-err').textContent = '口令不正确，请核对订单附言中的 6 位口令';
+      }
+    };
+    return false;
+  }
+
+  function renderWelcome(quiz) {
+    $('welcome-en').textContent = quiz.enTag || '';
+    $('welcome-stamp').textContent = quiz.xhs?.coverStamp || `${quiz.questions.length} 题 · 四维模型`;
+    if (quiz.xhs && Array.isArray(quiz.xhs.coverLines) && quiz.xhs.coverLines.length) {
+      $('welcome-title').innerHTML = quiz.xhs.coverLines.map((l) => l.replace(/</g, '&lt;')).join('<br>');
+    } else {
+      $('welcome-title').textContent = quiz.title;
+    }
+    $('welcome-sub').textContent = quiz.subtitle || '';
+    $('meta-qcount').textContent = `${quiz.questions.length} 题`;
+    $('meta-mins').textContent = `${quiz.estimatedMinutes || 3} MIN`;
+    $('meta-types').textContent = `${quiz.archetypes.length} 档案`;
+    $('welcome-disclaimer').textContent = quiz.disclaimer || '';
+
+    $('hero-stage').innerHTML = window.__HERO_GRAPHIC__ || defaultMiniSVG(quiz.theme);
+
+    $('dim-preview').innerHTML = quiz.dimensions.map((d, i) => `
+      <div class="dim-card">
+        <div class="dim-idx">AXIS 0${i + 1} · ${d.en || ''}</div>
+        <strong>${d.name}</strong>
+        <small>${d.short}</small>
+      </div>
+    `).join('');
+  }
+
+  function renderQuestion(idx) {
+    const q = QUIZ.questions[idx];
+    const total = QUIZ.questions.length;
+    const padNum = String(idx + 1).padStart(2, '0');
+    $('q-stage').textContent = `PHASE · ${q.stage || `阶段 ${Math.floor(idx / 5) + 1}`}`;
+    $('q-progress-text').textContent = `${padNum} / ${String(total).padStart(2, '0')}`;
+    $('q-progress-fill').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+    $('q-num').textContent = `${padNum}`;
+    $('q-sub-code').textContent = `ITEM ${padNum} OF ${total}`;
+    $('q-prompt').textContent = q.prompt;
+
+    const diagMap = window.__MINI_DIAGRAMS__ || {};
+    $('q-mini-scene').innerHTML = diagMap[q.sceneHint] || defaultMiniSVG(QUIZ.theme);
+
+    const chosen = answers[idx];
+    $('q-options').innerHTML = q.options.map((opt, optIdx) => `
+      <button type="button" class="opt-btn ${chosen === optIdx ? 'selected' : ''}" data-opt="${optIdx}">
+        <span class="opt-key">${opt.key}</span>
+        <span class="opt-text">${opt.label}</span>
+      </button>
+    `).join('');
+
+    $('q-options').querySelectorAll('.opt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const optIdx = Number(btn.getAttribute('data-opt'));
+        answers[idx] = optIdx;
+        $('q-options').querySelectorAll('.opt-btn').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        setTimeout(() => {
+          if (idx + 1 < total) {
+            currentIndex = idx + 1;
+            renderQuestion(currentIndex);
+          } else {
+            computeAndRenderReport();
+          }
+        }, 140);
+      });
+    });
+
+    $('btn-prev').disabled = idx === 0;
+  }
+
+  function computeAndRenderReport() {
+    const raw = {};
+    QUIZ.dimensions.forEach((d) => { raw[d.id] = 0; });
+    QUIZ.questions.forEach((q, i) => {
+      const opt = q.options[answers[i] ?? 0];
+      if (opt && opt.scores) {
+        Object.entries(opt.scores).forEach(([k, v]) => {
+          if (k in raw) raw[k] += v;
+        });
+      }
+    });
+
+    const maxPossible = QUIZ.questions.length * 2.2;
+    const vals = Object.values(raw);
+    const maxRaw = Math.max(...vals, 1);
+    const minRaw = Math.min(...vals, 0);
+    const pcts = {};
+    QUIZ.dimensions.forEach((d) => {
+      const absRatio = Math.min(1, raw[d.id] / maxPossible);
+      const relRatio = maxRaw === minRaw ? 0.5 : (raw[d.id] - minRaw) / (maxRaw - minRaw);
+      const pct = Math.round(38 + absRatio * 30 + relRatio * 28);
+      pcts[d.id] = Math.max(32, Math.min(96, pct));
+    });
+
+    const ranked = [...QUIZ.dimensions].sort((a, b) => raw[b.id] - raw[a.id]);
+    const top1 = ranked[0].id;
+    const top2 = ranked[1].id;
+
+    const archetype = QUIZ.archetypes.find((a) => a.primaryDim === top1 && a.secondaryDim === top2)
+      || QUIZ.archetypes.find((a) => a.primaryDim === top1)
+      || QUIZ.archetypes[0];
+
+    let fitLabel = archetype.rarity || `主轴 · ${ranked[0].name}`;
+    let soloFitPct = null;
+    if (QUIZ.kind === 'career') {
+      const soloEnergy = (pcts.maker || 50) * 0.25 + (pcts.magnet || 50) * 0.35 + (pcts.closer || 50) * 0.4;
+      const anchorWeight = pcts.anchor || 50;
+      const delta = Math.round((soloEnergy - anchorWeight) * 0.28);
+      soloFitPct = Math.max(32, Math.min(95, (archetype.soloFitBase || 70) + delta));
+      fitLabel = `单干适配度 ${soloFitPct}%`;
+    }
+
+    lastReport = { archetype, pcts, ranked, fitLabel, soloFitPct };
+
+    $('res-archive-no').textContent = `ARCHIVE DOSSIER · ${QUIZ.seriesNo || 'NO.01'}`;
+    $('res-fit-pill').textContent = fitLabel;
+    $('res-badge').textContent = archetype.badge;
+    $('res-name').textContent = archetype.name;
+    $('res-direction').textContent = archetype.direction;
+    $('res-verdict').textContent = `“${archetype.verdict}”`;
+    $('res-summary').textContent = archetype.summary;
+    $('res-disclaimer').textContent = QUIZ.disclaimer || '';
+
+    $('res-radar').innerHTML = buildRadarSVG(QUIZ.dimensions, pcts, QUIZ.theme);
+    $('res-bars').innerHTML = QUIZ.dimensions.map((d) => `
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>${d.name} · ${d.short}</strong>
+          <span>${pcts[d.id]}%</span>
+        </div>
+        <div class="bar-track"><div class="bar-val" style="width:${pcts[d.id]}%"></div></div>
+        <div class="bar-desc">${d.desc}</div>
+      </div>
+    `).join('');
+
+    let html = '';
+    if (QUIZ.kind === 'career') {
+      html += `
+        <div class="section-card">
+          <div class="section-head"><h3>最容易出结果的岗位 / 单干切口</h3><span>LEVERAGE</span></div>
+          <ul class="bullet-list">${archetype.sweetSpots.map((s) => `<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><h3>最容易消耗你的坑位</h3><span>FRICTION</span></div>
+          <ul class="bullet-list">${archetype.drains.map((s) => `<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><h3>第二顺位备选方向</h3><span>SECONDARY</span></div>
+          <div class="callout-note">${archetype.backupDirection}</div>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><h3>最容易亏钱的一环（避坑提醒）</h3><span>RISK ALERT</span></div>
+          <div class="callout-note alert">${archetype.moneyLeak}</div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="section-card">
+          <div class="section-head"><h3>别人看不懂、但你自己超懂的 3 个隐秘反差</h3><span>PARADOX</span></div>
+          <ul class="bullet-list">${archetype.hiddenTraits.map((s) => `<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><h3>你的关系舒适距离</h3><span>PROXIMITY</span></div>
+          <div class="callout-note">${archetype.relationshipRhythm}</div>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><h3>最容易委屈自己的盲点提醒</h3><span>BLIND SPOT</span></div>
+          <div class="callout-note alert">${archetype.blindSpot}</div>
+        </div>
+        <div class="section-card">
+          <div class="section-head"><h3>高契合灵魂搭档 / 合作拍档</h3><span>SYNERGY</span></div>
+          <div class="callout-note">${archetype.idealPartner}</div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="section-card">
+        <div class="section-head">
+          <h3>${QUIZ.kind === 'career' ? '接下来 90 天三步轻动作' : '接下来 90 天轻柔自我调频'}</h3>
+          <span>90-DAY PROTOCOL</span>
+        </div>
+        <div class="plan-list">
+          ${archetype.plan90.map((p, idx) => `
+            <div class="plan-item">
+              <div class="plan-idx">0${idx + 1}</div>
+              <div><b>${p.phase}</b><p>${p.action}</p></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    $('res-dynamic-sections').innerHTML = html;
+    showView('result');
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+    const chars = Array.from(String(text || ''));
+    let line = '';
+    const lines = [];
+    let truncated = false;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = chars[i];
+        if (lines.length >= maxLines) {
+          truncated = true;
+          break;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (!truncated && line) lines.push(line);
+    if (truncated && lines.length) {
+      lines[lines.length - 1] = lines[lines.length - 1].slice(0, -1) + '…';
+    }
+    lines.forEach((l, idx) => ctx.fillText(l, x, y + idx * lineHeight));
+    return y + lines.length * lineHeight;
+  }
+
+  /**
+   * Generates a 1080x1440 (3:4) Swiss Editorial Magazine Share Card PNG
+   */
+  function generateResultCardPNG() {
+    if (!lastReport) return;
+    const { archetype, pcts, fitLabel } = lastReport;
+    const t = QUIZ.theme || {};
+    const bg = t.bg || '#F6F5F2';
+    const surface = t.surface || '#FFFFFF';
+    const grid = t.gridLine || '#E5E3DD';
+    const border = t.border || '#DDD9D0';
+    const ink = t.ink || '#151619';
+    const inkSoft = t.inkSoft || '#484B52';
+    const mute = t.mute || '#7A7D85';
+    const accent = t.accent || '#A8722E';
+    const accentSoft = t.accentSoft || '#F7F1E8';
+    const aux = t.auxLine || '#D4CFC4';
+
+    const serifFont = '"Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong","STSong",Georgia,serif';
+    const sansFont = '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+    const monoFont = '"SF Mono","Consolas","Menlo",monospace';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ctx = canvas.getContext('2d');
+
+    // Architectural Paper Background
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1440);
+
+    // Fine 36px Architectural Grid
+    ctx.strokeStyle = grid;
+    ctx.lineWidth = 1;
+    for (let x = 36; x < 1080; x += 36) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1440); ctx.stroke();
+    }
+    for (let y = 36; y < 1440; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke();
+    }
+
+    // Main White Archival Plate
+    ctx.fillStyle = surface;
+    ctx.fillRect(48, 48, 984, 1344);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, 984, 1344);
+
+    // Corner Registration Crosshairs outside frame
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.6;
+    [[34, 48, 44, 48], [48, 34, 48, 44], [1036, 48, 1046, 48], [1032, 34, 1032, 44],
+     [34, 1392, 44, 1392], [48, 1396, 48, 1406], [1036, 1392, 1046, 1392], [1032, 1396, 1032, 1406]].forEach(([x1, y1, x2, y2]) => {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    });
+
+    // Top Solid Charcoal Masthead Bar
+    ctx.fillStyle = ink;
+    ctx.fillRect(48, 48, 984, 62);
+    ctx.fillStyle = accent;
+    ctx.fillRect(48, 48, 14, 62);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 20px ${monoFont}`;
+    ctx.fillText(QUIZ.archiveCode || `MOMO ARCHIVE · ${QUIZ.seriesNo || 'NO.01'}`, 88, 86);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 21px ${sansFont}`;
+    ctx.fillText(fitLabel, 992, 86);
+    ctx.textAlign = 'left';
+
+    // Quiz Title & Archetype Name
+    ctx.fillStyle = mute;
+    ctx.font = `600 22px ${sansFont}`;
+    ctx.fillText(`${QUIZ.title} · 个人行为档案`, 92, 162);
+
+    ctx.fillStyle = ink;
+    ctx.font = `800 62px ${serifFont}`;
+    ctx.fillText(archetype.name, 92, 242);
+
+    // Architectural Badge & Direction Strip
+    ctx.font = `700 21px ${sansFont}`;
+    const badgeW = Math.min(460, ctx.measureText(archetype.badge).width + 40);
+    ctx.fillStyle = accentSoft;
+    ctx.fillRect(92, 268, badgeW, 42);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(92, 268, badgeW, 42);
+    ctx.fillStyle = accent;
+    ctx.fillText(archetype.badge, 112, 297);
+
+    ctx.fillStyle = inkSoft;
+    ctx.font = `500 21px ${sansFont}`;
+    ctx.fillText(archetype.direction, 92 + badgeW + 20, 297);
+
+    // Core Editorial Pull-Quote Verdict Box
+    ctx.fillStyle = bg;
+    ctx.fillRect(92, 340, 896, 174);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(92, 340, 896, 174);
+    ctx.fillStyle = accent;
+    ctx.fillRect(92, 340, 10, 174);
+
+    ctx.fillStyle = ink;
+    ctx.font = `600 26px ${serifFont}`;
+    wrapCanvasText(ctx, `“${archetype.verdict}”`, 130, 392, 826, 42, 3);
+
+    // Data Section Divider
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(92, 548); ctx.lineTo(988, 548); ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.font = `700 18px ${monoFont}`;
+    ctx.fillText('FIG.01 — FOUR-AXIS BEHAVIORAL SPECTRUM', 92, 582);
+
+    // Left: Calibrated 4-Axis Radar Chart (generous side wings for 7-char Chinese names + clean gutter before x=582)
+    const rcx = 324, rcy = 762, maxR = 86;
+    const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+    ctx.beginPath();
+    ctx.setLineDash([4, 5]);
+    ctx.arc(rcx, rcy, maxR + 12, 0, Math.PI * 2);
+    ctx.strokeStyle = aux;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    [0.33, 0.66, 1].forEach((r) => {
+      ctx.beginPath();
+      angles.forEach((a, i) => {
+        const px = rcx + Math.cos(a) * maxR * r;
+        const py = rcy + Math.sin(a) * maxR * r;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = r === 1 ? ink : aux;
+      ctx.globalAlpha = r === 1 ? 0.35 : 0.9;
+      ctx.lineWidth = r === 1 ? 1.6 : 1.2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+    angles.forEach((a) => {
+      ctx.beginPath();
+      ctx.moveTo(rcx, rcy);
+      ctx.lineTo(rcx + Math.cos(a) * maxR, rcy + Math.sin(a) * maxR);
+      ctx.strokeStyle = aux;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    });
+
+    ctx.beginPath();
+    QUIZ.dimensions.forEach((d, i) => {
+      const ratio = (pcts[d.id] || 50) / 100;
+      const px = rcx + Math.cos(angles[i]) * maxR * ratio;
+      const py = rcy + Math.sin(angles[i]) * maxR * ratio;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    ctx.fillStyle = hexToRgba(accent, 0.18);
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    // Vertices
+    QUIZ.dimensions.forEach((d, i) => {
+      const ratio = (pcts[d.id] || 50) / 100;
+      const px = rcx + Math.cos(angles[i]) * maxR * ratio;
+      const py = rcy + Math.sin(angles[i]) * maxR * ratio;
+      ctx.fillStyle = surface;
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.stroke();
+    });
+
+    // Radar Labels (strictly inside x=[82..560], leaving safe left frame margin & clean gutter before x=588)
+    ctx.font = `700 18.5px ${sansFont}`;
+    ctx.fillStyle = ink;
+    const rLabels = [
+      { x: rcx, y: rcy - maxR - 22, align: 'center' },
+      { x: rcx + maxR + 12, y: rcy + 7, align: 'left' },
+      { x: rcx, y: rcy + maxR + 34, align: 'center' },
+      { x: rcx - maxR - 12, y: rcy + 7, align: 'right' }
+    ];
+    QUIZ.dimensions.forEach((d, i) => {
+      ctx.textAlign = rLabels[i].align;
+      ctx.fillText(d.name, rLabels[i].x, rLabels[i].y);
+    });
+    ctx.textAlign = 'left';
+
+    // Vertical Swiss hairline separating radar & bars
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(586, 614); ctx.lineTo(586, 916); ctx.stroke();
+
+    // Right: Precision Ruled Bars (x=618..988)
+    let by = 644;
+    QUIZ.dimensions.forEach((d) => {
+      ctx.fillStyle = ink;
+      ctx.font = `700 21px ${sansFont}`;
+      ctx.fillText(d.name, 618, by);
+      ctx.fillStyle = accent;
+      ctx.font = `700 21px ${monoFont}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`${pcts[d.id]}%`, 988, by);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = t.surfaceSubtle || '#ECEEF3';
+      ctx.fillRect(618, by + 13, 370, 12);
+      ctx.fillStyle = accent;
+      ctx.fillRect(618, by + 13, Math.round(370 * (pcts[d.id] / 100)), 12);
+      by += 74;
+    });
+
+    // Bottom Analytical Highlights Dossier
+    ctx.fillStyle = bg;
+    ctx.fillRect(92, 954, 896, 304);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(92, 954, 896, 304);
+
+    const hlTitle = QUIZ.kind === 'career' ? '关键发力切口 & 避坑提醒' : '核心隐秘反差 & 盲点提醒';
+    ctx.fillStyle = accent;
+    ctx.font = `700 23px ${serifFont}`;
+    ctx.fillText(hlTitle, 126, 1004);
+    ctx.strokeStyle = border;
+    ctx.beginPath(); ctx.moveTo(126, 1020); ctx.lineTo(954, 1020); ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.font = `500 21.5px ${sansFont}`;
+    const items = QUIZ.kind === 'career'
+      ? [`01  ${archetype.sweetSpots[0]}`, `02  ${archetype.sweetSpots[1]}`, `03  避坑：${archetype.moneyLeak}`]
+      : [`01  ${archetype.hiddenTraits[0]}`, `02  ${archetype.hiddenTraits[1]}`, `03  盲点：${archetype.blindSpot}`];
+    let hy = 1060;
+    items.forEach((it) => {
+      hy = wrapCanvasText(ctx, it, 126, hy, 828, 32, 2) + 18;
+    });
+
+    // Colophon Footer
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(92, 1292); ctx.lineTo(988, 1292); ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.font = `700 19px ${monoFont}`;
+    ctx.fillText(`XIAOHONGSHU @MOMO · ${QUIZ.labName || 'BEHAVIORAL ARCHIVE'}`, 92, 1330);
+
+    ctx.fillStyle = mute;
+    ctx.font = `400 17.5px ${sansFont}`;
+    ctx.fillText(QUIZ.disclaimer || '本测试仅供自我探索与趣味参考，不构成专业医疗或心理诊断。', 92, 1364);
+
+    // Swatch blocks bottom-right
+    ctx.fillStyle = ink;
+    ctx.fillRect(932, 1314, 20, 20);
+    ctx.fillStyle = accent;
+    ctx.fillRect(962, 1314, 20, 20);
+
+    const dataUrl = canvas.toDataURL('image/png');
+    $('png-preview-img').src = dataUrl;
+    $('png-modal').classList.remove('hidden');
+
+    const link = document.createElement('a');
+    link.download = `${QUIZ.shortTitle || QUIZ.id}-${archetype.name}.png`;
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('3:4 杂志档案卡 PNG 已生成');
+  }
+
+  function copyShareCopy() {
+    if (!lastReport) return;
+    const { archetype, pcts, fitLabel } = lastReport;
+    const dimsStr = QUIZ.dimensions.map((d) => `${d.name}${pcts[d.id]}%`).join(' · ');
+    const text = `刚测完《${QUIZ.title}》！\n我的档案结果是【${archetype.name}】（${fitLabel}）\n四维坐标：${dimsStr}\n“${archetype.shareQuote || archetype.verdict}”\n你们测出来是哪一份档案？来评论区对暗号👇\n${(QUIZ.xhs?.tags?.core || []).join(' ')}`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已复制小红书晒图文案');
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已复制小红书晒图文案');
+    } catch (e) {
+      showToast('请手动长按复制结果文案');
+    }
+    document.body.removeChild(ta);
+  }
+
+  async function init() {
+    if (window.__QUIZ_DATA__) {
+      QUIZ = window.__QUIZ_DATA__;
+    } else {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || '01-work-vs-solo';
+      try {
+        const res = await fetch(`../quizzes/${id}.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        QUIZ = await res.json();
+      } catch (err) {
+        $('welcome-title').textContent = '请通过单文件离线版或本地服务打开';
+        $('welcome-sub').textContent = `无法读取 ../quizzes/${id}.json（直接双击请打开 dist/ 下的单文件版）。`;
+        $('btn-start').classList.add('hidden');
+        return;
+      }
+    }
+
+    applyTheme(QUIZ);
+    renderWelcome(QUIZ);
+
+    $('btn-start').addEventListener('click', () => {
+      answers = new Array(QUIZ.questions.length).fill(null);
+      currentIndex = 0;
+      renderQuestion(0);
+      showView('quiz');
+    });
+
+    $('btn-prev').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion(currentIndex);
+      }
+    });
+
+    $('btn-save-png').addEventListener('click', generateResultCardPNG);
+    $('btn-copy-share').addEventListener('click', copyShareCopy);
+    $('btn-restart').addEventListener('click', () => {
+      answers = [];
+      currentIndex = 0;
+      showView('welcome');
+    });
+    $('btn-close-modal').addEventListener('click', () => {
+      $('png-modal').classList.add('hidden');
+    });
+    $('png-modal').addEventListener('click', (e) => {
+      if (e.target === $('png-modal')) $('png-modal').classList.add('hidden');
+    });
+
+    const unlocked = checkGate(QUIZ);
+    if (unlocked) showView('welcome');
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

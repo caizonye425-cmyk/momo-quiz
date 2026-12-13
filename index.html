@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MOMO 行为档案测评 · 目录索引</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F5F5F4;
+  --surface: #FFFFFF;
+  --ink: #141519;
+  --ink-soft: #4B4F58;
+  --mute: #7A7F8A;
+  --border: #DCDCE0;
+  --grid: #E6E6EA;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 48px;
+}
+.wrap {
+  width: 100%;
+  max-width: 520px;
+}
+.header {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-top: 4px solid var(--ink);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+}
+.kicker {
+  font-family: Consolas, "SF Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+h1 {
+  font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+.sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--card-accent);
+  padding: 18px 18px 16px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.item-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+.item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mono-tag {
+  font-family: Consolas, "SF Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--card-accent);
+  background: var(--card-soft);
+  padding: 2px 8px;
+}
+.mono-path {
+  font-family: Consolas, "SF Mono", monospace;
+  font-size: 11px;
+  color: var(--mute);
+}
+.item-card h2 {
+  font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+.item-card p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.cta {
+  font-weight: 700;
+  color: var(--card-accent);
+}
+.foot {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div class="kicker">MOMO BEHAVIORAL ARCHIVE · STATIC HOSTING HUB</div>
+      <h1>高阶自我探索测评目录</h1>
+      <p class="sub">零依赖单文件 H5，可直接部署至静态托管（短路径 /work.html、/mbti.html）。仅供自我探索与趣味参考。</p>
+    </header>
+    <section class="list">
+      
+      <a class="item-card" href="work.html" style="--card-accent:#A8722E;--card-soft:#F7F1E8;">
+        <div class="item-top">
+          <span class="mono-tag">ISSUE NO.01 · CAREER MONOGRAPH</span>
+          <span class="mono-path">/work.html</span>
+        </div>
+        <h2>你适合打工，还是单干？</h2>
+        <p>30 道真实工作与变现情境 · 四维底盘测算</p>
+        <div class="item-foot">
+          <span>30 题 · 8 种档案 · 约 3 分钟</span>
+          <span class="cta">进入测评 →</span>
+        </div>
+      </a>
+    
+
+      <a class="item-card" href="mbti.html" style="--card-accent:#7E2434;--card-soft:#F6ECEE;">
+        <div class="item-top">
+          <span class="mono-tag">ISSUE NO.02 · BEHAVIORAL SPECIMEN</span>
+          <span class="mono-path">/mbti.html</span>
+        </div>
+        <h2>比 MBTI 更准的底层性格测试</h2>
+        <p>不靠 4 个字母贴标签 · 30 道真实反应测出底层行为系统</p>
+        <div class="item-foot">
+          <span>30 题 · 10 种档案 · 约 3 分钟</span>
+          <span class="cta">进入测评 →</span>
+        </div>
+      </a>
+    
+    </section>
+    <footer class="foot">
+      小红书 @momo · 纯静态零后端交付 · 附 ?gate=1 可选口令门禁模式
+    </footer>
+  </main>
+</body>
+</html>
