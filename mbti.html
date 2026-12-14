@@ -1594,21 +1594,22 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
         </div>
       `;
     } else {
+      const sl = QUIZ.sectionLabels || {};
       html += `
         <div class="section-card">
-          <div class="section-head"><h3>别人看不懂、你自己超懂的 3 个反差</h3><span>PARADOX</span></div>
+          <div class="section-head"><h3>${sl.hiddenTraitsTitle || '别人看不懂、你自己超懂的 3 个反差'}</h3><span>${sl.hiddenTraitsCode || 'PARADOX'}</span></div>
           <ul class="bullet-list">${archetype.hiddenTraits.map((s) => `<li>${s}</li>`).join('')}</ul>
         </div>
         <div class="section-card">
-          <div class="section-head"><h3>你的关系舒适距离</h3><span>PROXIMITY</span></div>
+          <div class="section-head"><h3>${sl.relationshipRhythmTitle || '你的关系舒适距离'}</h3><span>${sl.relationshipRhythmCode || 'PROXIMITY'}</span></div>
           <div class="callout-note">${archetype.relationshipRhythm}</div>
         </div>
         <div class="section-card">
-          <div class="section-head"><h3>最容易委屈自己的盲点</h3><span>BLIND SPOT</span></div>
+          <div class="section-head"><h3>${sl.blindSpotTitle || '最容易委屈自己的盲点'}</h3><span>${sl.blindSpotCode || 'BLIND SPOT'}</span></div>
           <div class="callout-note alert">${archetype.blindSpot}</div>
         </div>
         <div class="section-card">
-          <div class="section-head"><h3>高契合搭档</h3><span>SYNERGY</span></div>
+          <div class="section-head"><h3>${sl.idealPartnerTitle || '高契合搭档'}</h3><span>${sl.idealPartnerCode || 'SYNERGY'}</span></div>
           <div class="callout-note">${archetype.idealPartner}</div>
         </div>
       `;
@@ -1617,7 +1618,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     html += `
       <div class="section-card">
         <div class="section-head">
-          <h3>${QUIZ.kind === 'career' ? '接下来 90 天三步轻动作' : '接下来 90 天轻柔调频'}</h3>
+          <h3>${QUIZ.sectionLabels?.plan90Title || (QUIZ.kind === 'career' ? '接下来 90 天三步轻动作' : '接下来 90 天轻柔调频')}</h3>
           <span>90-DAY PLAN</span>
         </div>
         <div class="plan-list">
@@ -1870,7 +1871,7 @@ window.__HERO_GRAPHIC__ = "<svg viewBox=\"0 0 880 432\" xmlns=\"http://www.w3.or
     ctx.fillStyle = bg;
     ctx.fill();
 
-    const hlTitle = QUIZ.kind === 'career' ? '关键发力切口 & 避坑提醒' : '核心隐秘反差 & 盲点提醒';
+    const hlTitle = QUIZ.sectionLabels?.cardHighlightsTitle || (QUIZ.kind === 'career' ? '关键发力切口 & 避坑提醒' : '核心隐秘反差 & 盲点提醒');
     ctx.fillStyle = accent;
     ctx.font = `700 23px ${serifFont}`;
     ctx.fillText(hlTitle, 126, 1002);
