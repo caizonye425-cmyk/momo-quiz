@@ -26,7 +26,7 @@ body {
   justify-content: center;
   padding: 30px 16px 48px;
 }
-.wrap { width: 100%; max-width: 520px; }
+.wrap { width: 100%; max-width: 520px; min-width: 0; }
 .header {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -64,6 +64,7 @@ h1 {
 }
 .item-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -105,6 +106,8 @@ h1 {
   font-size: 12px;
   color: var(--mute);
   line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 </style>
 </head>
@@ -170,8 +173,36 @@ h1 {
           <a class="cta-main" href="boundary.html">凭口令进入测评 →</a>
         </div>
       </div>
+    
+
+      <div class="item-card" style="--card-accent:#2B5B84;--card-soft:#EBF3FA;--card-left:#4A5568;">
+        <div class="item-top">
+          <span class="mono-tag">ISSUE NO.05 · 15-ITEM SCALE</span>
+          <span class="mono-path">/brain.html</span>
+        </div>
+        <h2>总想刷手机发呆？15题测前额叶累到几级</h2>
+        <p>越累越停不下刷手机 · 15 题 60 秒测大脑过载源与富养前额叶方案</p>
+        <div class="item-meta">15 道直觉短句 · 3 组 × 5 题圆点量表 · 约 1 分钟 · 10 种档案</div>
+        <div class="item-actions">
+          <a class="cta-main" href="brain.html">凭口令进入测评 →</a>
+        </div>
+      </div>
+    
+
+      <div class="item-card" style="--card-accent:#A64D64;--card-soft:#F9EDF0;--card-left:#59555B;">
+        <div class="item-top">
+          <span class="mono-tag">ISSUE NO.06 · 15-ITEM SCALE</span>
+          <span class="mono-path">/spend.html</span>
+        </div>
+        <h2>钱不知花哪了？15题测你的消费情绪类型</h2>
+        <p>大件抠门小钱不知去向 · 15 题 60 秒看清你的花钱开关与松弛预算节奏</p>
+        <div class="item-meta">15 道直觉短句 · 3 组 × 5 题圆点量表 · 约 1 分钟 · 10 种档案</div>
+        <div class="item-actions">
+          <a class="cta-main" href="spend.html">凭口令进入测评 →</a>
+        </div>
+      </div>
     </section>
-    <footer class="foot">小红书 @momo · 短路径 /work.html、/mbti.html、/energy.html、/boundary.html</footer>
+    <footer class="foot">小红书 @momo · 短路径 /work.html · /mbti.html · /energy.html · /boundary.html · /brain.html · /spend.html</footer>
   </main>
 </body>
 </html>
